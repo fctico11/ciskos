@@ -36,15 +36,15 @@ export default function Home() {
 
             {/* Hero Section */}
             <section
-                className="relative w-screen h-[100svh] md:h-screen bg-cover bg-center flex flex-col items-center justify-end md:justify-start pt-0 md:pt-32 text-center overflow-hidden"
+                className="relative w-screen h-[100svh] md:h-screen bg-cover bg-center flex flex-col items-center justify-center md:justify-start pt-0 md:pt-32 text-center overflow-hidden"
                 style={{ backgroundImage: `url(${heroBg})` }}
             >
-                {/* Overlay — bottom-weighted poster scrim on mobile, original top wash on desktop */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent md:hidden z-0" />
+                {/* Overlay — even wash on mobile so centered content stays legible top-to-bottom, original top wash on desktop */}
+                <div className="absolute inset-0 bg-black/50 md:hidden z-0" />
                 <div className="hidden md:block absolute inset-0 bg-black/40 z-0" />
 
                 {/* Content */}
-                <div className="relative z-10 w-full flex flex-col items-center text-center space-y-3 md:space-y-4 px-6 pb-14 md:pb-0
+                <div className="relative z-10 w-full flex flex-col items-center text-center space-y-3 md:space-y-4 px-6
                                 md:bg-gradient-to-b md:from-black/30 md:via-black/20 md:to-transparent
                                 md:rounded-xl md:p-6">
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export default function Reveal({ children, className = '', delay = 0, as = 'div' }) {
+export default function Reveal({ children, className = '', delay = 0, as = 'div', ...rest }) {
     const Tag = as;
     const [visible, setVisible] = useState(false);
     const ref = useRef(null);
@@ -35,6 +35,7 @@ export default function Reveal({ children, className = '', delay = 0, as = 'div'
             ref={ref}
             className={`transition-all duration-500 ease-out ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'} ${className}`}
             style={{ transitionDelay: `${delay}ms` }}
+            {...rest}
         >
             {children}
         </Tag>

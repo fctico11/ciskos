@@ -1,88 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import img1133 from '../assets/projects/IMG_1145.webp';
-import privateOffice from '../assets/projects/TMAPrivateOffice.webp';
+import Reveal from './Reveal';
+import { projects } from '../data/projects';
 
 export default function ProjectsPreview() {
-    const [visible, setVisible] = useState(false);
-    const sectionRef = useRef(null);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setVisible(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.2 }
-        );
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
-
-        return () => observer.disconnect();
-    }, []);
-
-    const projects = [
-        {
-            img: img1133,
-            title: 'Floor to Ceiling and Everything In Between',
-            desc: 'A stunning living wall installation transforming modern office space. From layout planning to seamless system integration, this project exemplifies our full-scope capabilities and attention to design, detail, and delivery at every stage.',
-        },
-        {
-            img: privateOffice,
-            title: 'Private Office Buildout',
-            desc: 'Complete transformation of a high-end private executive office suite with custom finishes. This build featured sleek furnishings, integrated tech, and a refined atmosphere tailored to leadership-level comfort and productivity.',
-        },
-    ];
-
     return (
-        <section
-            ref={sectionRef}
-            className={`w-full bg-white py-16 px-6 md:px-16 text-black transition-all duration-700 ease-out
-                ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}
-        >
+        <section className="w-full bg-white py-16 px-6 md:px-16 text-black">
             <div className="max-w-6xl mx-auto">
 
                 {/* Title & Subtitle */}
-                <div
-                    className={`text-center mb-12 transition-all duration-700 ease-out
-                        ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}`}
-                >
+                <Reveal className="text-center mb-12">
                     <h2 className="text-black text-4xl md:text-5xl font-light tracking-tight">Finished Projects</h2>
                     <p className="text-gray-600 mt-3 text-base md:text-lg">
                         See a few of the projects we've helped bring to life — from complete floors to unique custom installs.
                     </p>
-                </div>
+                </Reveal>
 
                 {/* Projects Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
                     {projects.map((project, index) => (
-                        <div
-                            key={index}
-                            onClick={() => navigate('/projects')}
-                            className={`
-                                group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-brand-500/20
-                                transition-all duration-700 ease-in-out
-                                ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
-                                hover:shadow-brand-400/40 hover:shadow-lg hover:-translate-y-1
-                            `}
-                            style={{ transitionDelay: `${index * 150}ms` }}
+                        <Reveal
+                            as="div"
+                            key={project.slug}
+                            delay={index * 150}
+                            onClick={() => navigate(`/projects#${project.slug}`)}
+                            className="group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-brand-500/20
+                                hover:shadow-brand-400/40 hover:shadow-lg hover:-translate-y-1"
                         >
                             {/* IMAGE WRAPPER (to hold overlay) */}
                             <div className="relative w-full h-64 md:h-80 overflow-hidden">
-
-                                {/* Image */}
                                 <img
-                                    src={project.img}
-                                    alt={project.title}
+                                    src={project.heroImage}
+                                    alt={`${project.title} — ${project.location}`}
                                     className="w-full h-full object-cover object-center transform group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out"
                                 />
 
-                                {/* HOVER OVERLAY */}
                                 <div
                                     className="
                                         absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100
@@ -97,14 +50,13 @@ export default function ProjectsPreview() {
                             {/* TEXT BLOCK */}
                             <div className="p-5 bg-brand-50 rounded-b-xl border-t border-gray-200 pb-14">
                                 <h3 className="text-lg md:text-xl font-semibold text-brand-900 mb-1">
-                                    {project.title}
+                                    {project.title} <span className="text-gray-500 font-normal text-base">— {project.location}</span>
                                 </h3>
-                                <p className="text-sm text-gray-700">{project.desc}</p>
+                                <p className="text-sm text-gray-700">{project.summary}</p>
 
-                                {/* Virtual Tour Button (first card only) */}
-                                {index === 0 && (
+                                {project.virtualTourUrl && (
                                     <a
-                                        href="https://www.clariant.com/dassets/ics/ccic-virtual-tour/index.htm"
+                                        href={project.virtualTourUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="
@@ -123,27 +75,23 @@ export default function ProjectsPreview() {
                                     </a>
                                 )}
                             </div>
-                        </div>
+                        </Reveal>
                     ))}
                 </div>
 
                 {/* Footer Button */}
-                <div
-                    className={`flex justify-center transition-all duration-700 ${
-                        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-                    }`}
-                >
+                <Reveal className="flex justify-center">
                     <Link
                         to="/projects"
                         className="relative overflow-hidden px-8 py-3 rounded-full border border-black text-black font-light tracking-wide no-underline
                             transition-all duration-300 backdrop-blur-md bg-black/5 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,0,0,0.2)]
-                            before:absolute before:inset-0 before:bg-gradient-to-r before:from-black/10 before:to-transparent before:opacity-0 
+                            before:absolute before:inset-0 before:bg-gradient-to-r before:from-black/10 before:to-transparent before:opacity-0
                             hover:before:opacity-100 before:transition-opacity before:duration-500"
                         style={{ textDecoration: 'none' }}
                     >
                         See More Projects →
                     </Link>
-                </div>
+                </Reveal>
 
             </div>
         </section>

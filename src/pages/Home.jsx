@@ -44,7 +44,7 @@ export default function Home() {
                 <div className="hidden md:block absolute inset-0 bg-black/40 z-0" />
 
                 {/* Content */}
-                <div className="relative z-10 flex flex-col items-center space-y-3 md:space-y-4 px-6 pb-14 md:pb-0
+                <div className="relative z-10 w-full flex flex-col items-center text-center space-y-3 md:space-y-4 px-6 pb-14 md:pb-0
                                 md:bg-gradient-to-b md:from-black/30 md:via-black/20 md:to-transparent
                                 md:rounded-xl md:p-6">
 
@@ -63,7 +63,7 @@ export default function Home() {
                     </h1>
 
                     {/* Mobile Headline */}
-                    <div className="block md:hidden space-y-2">
+                    <div className="block md:hidden w-full text-center space-y-2">
                         <h1 className="text-[2rem] xs:text-[2.15rem] font-normal tracking-[-0.5px] text-white leading-[1.05] drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
                             {splitText("Office Furniture Experts")}
                         </h1>

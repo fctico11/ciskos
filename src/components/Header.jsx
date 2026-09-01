@@ -63,13 +63,15 @@ export default function Header() {
           onClick={() => setIsOpen((open) => !open)}
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
-          className="md:hidden absolute right-2 top-[0.4rem]
-                     text-white w-11 h-11 rounded-full
+          className="md:hidden absolute right-4 top-1/2 -translate-y-1/2
+                     text-white w-10 h-10 rounded-full
                      flex items-center justify-center
-                     bg-brand-500/35 backdrop-blur-md
-                     shadow-sm border border-white/10"
+                     bg-black/30 backdrop-blur-md
+                     border border-white/40
+                     shadow-[0_2px_8px_rgba(0,0,0,0.35)]
+                     transition-colors hover:bg-black/45"
         >
-          {isOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
+          {isOpen ? <HiXMark className="w-5 h-5" /> : <HiBars3 className="w-5 h-5" />}
         </button>
       </div>
 

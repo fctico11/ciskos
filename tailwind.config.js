@@ -5,7 +5,18 @@ export default {
       extend: {
         fontFamily: {
           sans: ['Satoshi', 'sans-serif'],
-          
+
+        },
+        colors: {
+          brand: {
+            50: '#f5f2ff',
+            100: '#ece4ff',
+            400: '#7c5cff',
+            500: '#5e3aff',
+            600: '#4a2ce0',
+            900: '#1e0033',
+            950: '#12001a',
+          },
         },
       },
     },

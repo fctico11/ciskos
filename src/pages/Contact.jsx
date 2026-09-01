@@ -94,7 +94,7 @@ export default function Contact() {
 
         {/* --- HERO SECTION --- */}
         {/* Mobile: Standard Padding. Desktop: Taller for overlap effect. */}
-        <section className="w-full bg-[#1e0033] text-white px-6 pt-[140px] md:pt-[180px] pb-[60px] lg:pb-[180px] relative overflow-hidden">
+        <section className="w-full bg-brand-900 text-white px-6 pt-[140px] md:pt-[180px] pb-[60px] lg:pb-[180px] relative overflow-hidden">
           {/* Parallax Background Container */}
           <div className="absolute inset-0 pointer-events-none">
             {/* Architectural Grid Background (Desktop) */}
@@ -103,8 +103,8 @@ export default function Contact() {
             </div>
 
             {/* Floating Orbs */}
-            <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-[#5e3aff] rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-float pointer-events-none" />
-            <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-[#3a1c99] rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-float pointer-events-none" style={{ animationDelay: '-3s' }} />
+            <div className="absolute top-[-20%] right-[-10%] w-[600px] h-[600px] bg-brand-500 rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-float pointer-events-none" />
+            <div className="absolute bottom-[-20%] left-[-10%] w-[500px] h-[500px] bg-brand-900 rounded-full mix-blend-screen filter blur-[100px] opacity-20 animate-float pointer-events-none" style={{ animationDelay: '-3s' }} />
           </div>
 
           <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -127,7 +127,7 @@ export default function Contact() {
             {/* Mobile: Standard. Desktop: Col-span-7, White Card, Sharp Corners. */}
             <div className="order-1 lg:col-span-7 bg-white px-6 md:px-16 py-12 lg:py-20 flex flex-col justify-center relative border-b lg:border-b-0 lg:border-r border-gray-100">
               {/* Decorative Line (Desktop) */}
-              <div className="hidden lg:block absolute top-0 left-0 w-full h-2 bg-[#5e3aff]" />
+              <div className="hidden lg:block absolute top-0 left-0 w-full h-2 bg-brand-500" />
 
               <div className="max-w-2xl mx-auto w-full animate-slide-up delay-300">
                 <h2 className="text-3xl md:text-4xl font-light tracking-tight mb-2 text-black">
@@ -141,25 +141,25 @@ export default function Contact() {
                   {/* Row 1 */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Name *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Name *</label>
                       <input
                         type="text"
                         name="name"
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all rounded-none"
                         placeholder="FULL NAME"
                         required
                       />
                     </div>
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Email *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Email *</label>
                       <input
                         type="email"
                         name="email"
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all rounded-none"
                         placeholder="EMAIL ADDRESS"
                         required
                       />
@@ -169,25 +169,25 @@ export default function Contact() {
                   {/* Row 2 */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Phone *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Phone *</label>
                       <input
                         type="tel"
                         name="phone"
                         value={formData.phone}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all rounded-none"
                         placeholder="(555) 123-4567"
                         required
                       />
                     </div>
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Project Address *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Project Address *</label>
                       <input
                         type="text"
                         name="address"
                         value={formData.address}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all rounded-none"
                         placeholder="STREET ADDRESS"
                         required
                       />
@@ -197,25 +197,25 @@ export default function Contact() {
                   {/* Row 3 */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Company *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Company *</label>
                       <input
                         type="text"
                         name="company"
                         value={formData.company}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all rounded-none"
                         placeholder="COMPANY NAME"
                         required
                       />
                     </div>
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Service Needed *</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Service Needed *</label>
                       <select
                         name="service"
                         value={formData.service}
                         onChange={handleChange}
                         required
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none appearance-none cursor-pointer"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 focus:outline-none focus:border-brand-500 transition-all rounded-none appearance-none cursor-pointer"
                       >
                         <option value="">SELECT A SERVICE</option>
                         <option value="installation">Furniture Installation</option>
@@ -232,12 +232,12 @@ export default function Contact() {
                   {/* Row 4: Source & Contact Method */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2 group">
-                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">How did you hear about us?</label>
+                      <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">How did you hear about us?</label>
                       <select
                         name="source"
                         value={formData.source}
                         onChange={handleChange}
-                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 focus:outline-none focus:border-[#5e3aff] transition-all rounded-none appearance-none cursor-pointer"
+                        className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 focus:outline-none focus:border-brand-500 transition-all rounded-none appearance-none cursor-pointer"
                       >
                         <option value="">SELECT AN OPTION</option>
                         <option value="google">Google Search</option>
@@ -253,8 +253,8 @@ export default function Contact() {
                       <label className="text-xs font-bold text-gray-400 uppercase tracking-widest block mb-4">Preferred Contact Method</label>
                       <div className="flex items-center gap-8">
                         <label className="flex items-center gap-3 cursor-pointer group">
-                          <div className={`w-4 h-4 border-2 border-gray-300 flex items-center justify-center transition-colors ${formData.contactMethod === 'email' ? 'border-[#5e3aff]' : 'group-hover:border-[#5e3aff]'}`}>
-                            {formData.contactMethod === 'email' && <div className="w-2 h-2 bg-[#5e3aff]" />}
+                          <div className={`w-4 h-4 border-2 border-gray-300 flex items-center justify-center transition-colors ${formData.contactMethod === 'email' ? 'border-brand-500' : 'group-hover:border-brand-500'}`}>
+                            {formData.contactMethod === 'email' && <div className="w-2 h-2 bg-brand-500" />}
                           </div>
                           <input
                             type="radio"
@@ -267,8 +267,8 @@ export default function Contact() {
                           <span className="text-sm font-medium text-gray-600 group-hover:text-black transition-colors uppercase tracking-wider">Email</span>
                         </label>
                         <label className="flex items-center gap-3 cursor-pointer group">
-                          <div className={`w-4 h-4 border-2 border-gray-300 flex items-center justify-center transition-colors ${formData.contactMethod === 'phone' ? 'border-[#5e3aff]' : 'group-hover:border-[#5e3aff]'}`}>
-                            {formData.contactMethod === 'phone' && <div className="w-2 h-2 bg-[#5e3aff]" />}
+                          <div className={`w-4 h-4 border-2 border-gray-300 flex items-center justify-center transition-colors ${formData.contactMethod === 'phone' ? 'border-brand-500' : 'group-hover:border-brand-500'}`}>
+                            {formData.contactMethod === 'phone' && <div className="w-2 h-2 bg-brand-500" />}
                           </div>
                           <input
                             type="radio"
@@ -285,13 +285,13 @@ export default function Contact() {
                   </div>
 
                   <div className="space-y-2 group">
-                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-[#5e3aff] transition-colors">Message *</label>
+                    <label className="text-xs font-bold text-gray-400 uppercase tracking-widest group-focus-within:text-brand-500 transition-colors">Message *</label>
                     <textarea
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
                       rows="4"
-                      className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-[#5e3aff] transition-all resize-none rounded-none"
+                      className="w-full bg-transparent border-b-2 border-gray-200 px-0 py-3 text-gray-900 placeholder-gray-300 focus:outline-none focus:border-brand-500 transition-all resize-none rounded-none"
                       placeholder="TELL US ABOUT YOUR PROJECT..."
                       required
                     />
@@ -301,7 +301,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-5 bg-[#1e0033] hover:bg-[#5e3aff] disabled:bg-gray-400 text-white font-bold tracking-[0.2em] uppercase transition-all duration-500"
+                      className="w-full py-5 bg-brand-900 hover:bg-brand-500 disabled:bg-gray-400 text-white font-bold tracking-[0.2em] uppercase transition-all duration-500"
                     >
                       {isSubmitting ? 'Sending...' : 'Send Message'}
                     </button>
@@ -319,7 +319,7 @@ export default function Contact() {
             <div className="order-2 lg:col-span-5 bg-black relative text-white flex flex-col justify-center px-6 md:px-16 py-20 lg:py-0 overflow-hidden">
 
               <div className="relative z-10 max-w-md mx-auto lg:mx-0 animate-slide-up delay-500">
-                <div className="w-12 h-1 bg-[#5e3aff] mb-8" />
+                <div className="w-12 h-1 bg-brand-500 mb-8" />
                 <h2 className="text-3xl md:text-4xl font-light mb-2">
                   Reach Us Directly
                 </h2>
@@ -329,7 +329,7 @@ export default function Contact() {
 
                 <div className="space-y-10 text-lg text-white/80 font-light">
                   <div className="flex items-start gap-6 group cursor-default">
-                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-[#5e3aff] group-hover:text-[#5e3aff] transition-all duration-300 shrink-0">
+                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-brand-500 group-hover:text-brand-500 transition-all duration-300 shrink-0">
                       <FaMapMarkerAlt className="text-lg" />
                     </div>
                     <div>
@@ -341,7 +341,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <div className="flex items-start gap-6 group">
-                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-[#5e3aff] group-hover:text-[#5e3aff] transition-all duration-300 shrink-0">
+                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-brand-500 group-hover:text-brand-500 transition-all duration-300 shrink-0">
                       <FaEnvelope className="text-lg" />
                     </div>
                     <div>
@@ -352,7 +352,7 @@ export default function Contact() {
                     </div>
                   </div>
                   <div className="flex items-start gap-6 group">
-                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-[#5e3aff] group-hover:text-[#5e3aff] transition-all duration-300 shrink-0">
+                    <div className="w-12 h-12 border border-white/20 flex items-center justify-center group-hover:border-brand-500 group-hover:text-brand-500 transition-all duration-300 shrink-0">
                       <FaPhone className="text-lg" />
                     </div>
                     <div>
@@ -366,10 +366,10 @@ export default function Contact() {
 
                 <div className="mt-16 pt-12 border-t border-white/10">
                   <div className="flex gap-4">
-                    <a href="#" className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-[#5e3aff] hover:border-[#5e3aff] transition-all duration-300">
+                    <a href="#" className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all duration-300">
                       <FaInstagram className="text-lg" />
                     </a>
-                    <a href="https://www.linkedin.com/company/ciskos-total-install" target="_blank" rel="noopener noreferrer" className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-[#5e3aff] hover:border-[#5e3aff] transition-all duration-300">
+                    <a href="https://www.linkedin.com/company/ciskos-total-install" target="_blank" rel="noopener noreferrer" className="w-12 h-12 border border-white/20 flex items-center justify-center hover:bg-brand-500 hover:border-brand-500 transition-all duration-300">
                       <FaLinkedin className="text-lg" />
                     </a>
                   </div>
@@ -421,7 +421,7 @@ export default function Contact() {
             <div className="flex gap-4 justify-center">
               <button
                 onClick={closeSuccessOverlay}
-                className="px-8 py-3 bg-[#5e3aff] hover:bg-[#4a2ce0] text-white font-bold tracking-widest uppercase text-sm transition-all duration-300 rounded-none"
+                className="px-8 py-3 bg-brand-500 hover:bg-brand-600 text-white font-bold tracking-widest uppercase text-sm transition-all duration-300 rounded-none"
               >
                 Close
               </button>

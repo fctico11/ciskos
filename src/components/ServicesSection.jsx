@@ -62,7 +62,7 @@ export default function ServicesSection() {
                             key={i}
                             className={`
                                 flex flex-col items-center text-center space-y-4
-                                bg-gradient-to-b from-[#1e0033] to-[#120025] text-white
+                                bg-gradient-to-b from-brand-900 to-brand-950 text-white
                                 rounded-xl py-6 px-4
                                 transform transition-all duration-500 ease-[cubic-bezier(0.4, 0, 0.2, 1)]
                                 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}

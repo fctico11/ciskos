@@ -30,7 +30,7 @@
     }
 
     body {
-        @apply font-sans text-base leading-relaxed text-white bg-[#0f0c1d];
+        @apply font-sans text-base leading-relaxed text-white bg-brand-950;
         margin: 0;
         overflow-x: hidden;
         overflow-y: auto;

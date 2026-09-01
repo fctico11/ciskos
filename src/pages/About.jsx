@@ -33,7 +33,7 @@ export default function About() {
         <Header />
 
         {/* --- Hero Section --- */}
-        <section className="w-full bg-[#1e0033] text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
+        <section className="w-full bg-brand-900 text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">
               About Ciskos
@@ -50,10 +50,10 @@ export default function About() {
             <div className="w-full md:w-1/2 space-y-8">
               <FadeInSection>
                 <h2 className="text-4xl md:text-5xl font-light text-black leading-tight">
-                  Cultivating <span className="text-[#5e3aff]">Culture</span> & <br />
+                  Cultivating <span className="text-brand-500">Culture</span> & <br />
                   Creativity
                 </h2>
-                <div className="w-20 h-1 bg-[#5e3aff] rounded-full" />
+                <div className="w-20 h-1 bg-brand-500 rounded-full" />
               </FadeInSection>
 
               <FadeInSection delay={200}>
@@ -82,18 +82,18 @@ export default function About() {
         </section>
 
         {/* --- Experience Section (Dark) --- */}
-        <section className="w-full bg-[#1e0033] text-white py-32 px-6 relative overflow-hidden">
+        <section className="w-full bg-brand-900 text-white py-32 px-6 relative overflow-hidden">
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-5 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:30px_30px]" />
 
           <div className="max-w-4xl mx-auto text-center relative z-10">
             <FadeInSection>
-              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-[#a38aff] text-sm font-medium tracking-wider mb-8 border border-white/10">
+              <span className="inline-block py-1 px-3 rounded-full bg-white/10 text-brand-400 text-sm font-medium tracking-wider mb-8 border border-white/10">
                 ESTABLISHED EXCELLENCE
               </span>
               <h2 className="text-5xl md:text-7xl font-light mb-8 leading-tight">
                 34+ Years of <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#a38aff] to-white">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 to-white">
                   Unrivaled Experience
                 </span>
               </h2>
@@ -111,9 +111,9 @@ export default function About() {
               <FadeInSection>
                 <h2 className="text-4xl md:text-5xl font-light text-black leading-tight">
                   Expert Crews & <br />
-                  <span className="text-[#5e3aff]">Industry Depth</span>
+                  <span className="text-brand-500">Industry Depth</span>
                 </h2>
-                <div className="w-20 h-1 bg-[#5e3aff] rounded-full" />
+                <div className="w-20 h-1 bg-brand-500 rounded-full" />
               </FadeInSection>
 
               <FadeInSection delay={200}>

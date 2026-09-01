@@ -65,7 +65,7 @@ export default function ProjectsPreview() {
                             key={index}
                             onClick={() => navigate('/projects')}
                             className={`
-                                group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-[#5e3aff33]
+                                group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-brand-500/20
                                 transition-all duration-700 ease-in-out
                                 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
                                 hover:shadow-purple-400/40 hover:shadow-lg hover:-translate-y-1
@@ -95,8 +95,8 @@ export default function ProjectsPreview() {
                             </div>
 
                             {/* TEXT BLOCK */}
-                            <div className="p-5 bg-[#f9f6f2] rounded-b-xl border-t border-gray-200 pb-14">
-                                <h3 className="text-lg md:text-xl font-semibold text-[#493423] mb-1">
+                            <div className="p-5 bg-brand-50 rounded-b-xl border-t border-gray-200 pb-14">
+                                <h3 className="text-lg md:text-xl font-semibold text-brand-900 mb-1">
                                     {project.title}
                                 </h3>
                                 <p className="text-sm text-gray-700">{project.desc}</p>
@@ -111,9 +111,9 @@ export default function ProjectsPreview() {
                                             no-underline-hover after:hidden
                                             absolute bottom-4 left-1/2 -translate-x-1/2
                                             px-4 py-1.5 text-sm font-medium text-white rounded-full
-                                            bg-[#34107f] shadow-md
-                                            hover:shadow-[0_0_16px_#6a3fff]
-                                            hover:bg-[#34107f]
+                                            bg-brand-500 shadow-md
+                                            hover:shadow-[0_0_16px_theme(colors.brand.400)]
+                                            hover:bg-brand-500
                                             transition-all duration-300
                                         "
                                         style={{ textDecoration: 'none' }}

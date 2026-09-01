@@ -29,7 +29,7 @@ export default function LocationSection() {
     return (
         <section
             ref={sectionRef}
-            className="w-full bg-[#f8f5ff] py-12 px-6 md:px-16 text-black"
+            className="w-full bg-brand-50 py-12 px-6 md:px-16 text-black"
         >
             <div className="max-w-5xl mx-auto">
 

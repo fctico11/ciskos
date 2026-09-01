@@ -205,7 +205,7 @@ export default function Projects() {
       </Link>
 
       {/* INTRO SECTION */}
-      <section className="w-full bg-[#1e0033] text-white px-6 pt-[100px] pb-[40px] relative overflow-hidden min-h-[280px]">
+      <section className="w-full bg-brand-900 text-white px-6 pt-[100px] pb-[40px] relative overflow-hidden min-h-[280px]">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">
             Our Project Work
@@ -238,7 +238,7 @@ export default function Projects() {
                   New Providence, NJ
                 </span>
               </h1>
-              <div className="mt-2 h-[3px] bg-[#5b21b6] w-full rounded-full"></div>
+              <div className="mt-2 h-[3px] bg-brand-600 w-full rounded-full"></div>
             </div>
 
             {/* DESCRIPTION + BUTTON */}
@@ -252,7 +252,7 @@ export default function Projects() {
                 href="https://www.clariant.com/dassets/ics/ccic-virtual-tour/index.htm"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-4 py-1.5 text-xs font-medium text-white rounded-full bg-[#34107f] shadow-md shrink-0 self-start w-auto hover:shadow-[0_0_14px_#6a3fff] transition-all duration-300"
+                className="inline-flex items-center justify-center px-4 py-1.5 text-xs font-medium text-white rounded-full bg-brand-500 shadow-md shrink-0 self-start w-auto hover:shadow-[0_0_14px_theme(colors.brand.400)] transition-all duration-300"
               >
                 Take Virtual Tour
               </a>
@@ -286,14 +286,14 @@ export default function Projects() {
                 onClick={() =>
                   setClariantIndex((prev) => (prev - 1 + clariantOrderedImages.length) % clariantOrderedImages.length)
                 }
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 ←
               </button>
 
               <button
                 onClick={() => setClariantAutoPlay(!clariantAutoPlay)}
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 {clariantAutoPlay ? "❚❚" : "▶"}
               </button>
@@ -302,7 +302,7 @@ export default function Projects() {
                 onClick={() =>
                   setClariantIndex((prev) => (prev + 1) % clariantOrderedImages.length)
                 }
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 →
               </button>
@@ -343,12 +343,12 @@ export default function Projects() {
 
         {/* DIVIDER — DESKTOP */}
         <div className="hidden md:flex w-full justify-center my-20">
-          <div className="w-[90%] h-[2px] bg-gradient-to-r from-transparent via-[#d1d1d1] to-transparent"></div>
+          <div className="w-[90%] h-[2px] bg-gradient-to-r from-transparent via-[gray-300] to-transparent"></div>
         </div>
 
         {/* DIVIDER — MOBILE */}
         <div className="flex md:hidden w-full justify-center my-12">
-          <div className="w-[80%] h-[2px] bg-gradient-to-r from-transparent via-[#d1d1d1] to-transparent"></div>
+          <div className="w-[80%] h-[2px] bg-gradient-to-r from-transparent via-[gray-300] to-transparent"></div>
         </div>
 
         {/* -----------------------------
@@ -411,7 +411,7 @@ export default function Projects() {
                   Chrysler Building, NYC
                 </span>
               </h1>
-              <div className="mt-2 h-[3px] bg-[#5b21b6] w-full rounded-full"></div>
+              <div className="mt-2 h-[3px] bg-brand-600 w-full rounded-full"></div>
             </div>
 
             {/* DESCRIPTION */}
@@ -458,14 +458,14 @@ export default function Projects() {
                       tmaOrderedImages.length
                   )
                 }
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 ←
               </button>
 
               <button
                 onClick={() => setTmaAutoPlay(!tmaAutoPlay)}
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 {tmaAutoPlay ? "❚❚" : "▶"}
               </button>
@@ -474,7 +474,7 @@ export default function Projects() {
                 onClick={() =>
                   setTmaIndex((prev) => (prev + 1) % tmaOrderedImages.length)
                 }
-                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-[#5522cc] hover:text-white transition-all duration-300"
+                className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
               >
                 →
               </button>

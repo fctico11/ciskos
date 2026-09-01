@@ -11,7 +11,7 @@ export default function LogoCarousel() {
   }, []);
 
   return (
-    <section className="relative bg-[#0d001a] py-24 overflow-visible z-10 px-6 md:px-16 text-white">
+    <section className="relative bg-brand-950 py-24 overflow-visible z-10 px-6 md:px-16 text-white">
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}

@@ -166,7 +166,7 @@ export default function ServicesPage() {
 
         {/* --- Hero Section --- */}
         {/* Reduced top padding based on user feedback */}
-        <section className="w-full bg-[#1e0033] text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
+        <section className="w-full bg-brand-900 text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
           {/* Abstract Background Shape */}
 
           <div className="max-w-4xl mx-auto text-center relative z-10">
@@ -207,7 +207,7 @@ export default function ServicesPage() {
                 {/* Block 1: Furniture Installation */}
                 <FadeInSection>
                   <div className="space-y-6">
-                    <div className="w-16 h-1 bg-[#5e3aff] rounded-full mb-6" />
+                    <div className="w-16 h-1 bg-brand-500 rounded-full mb-6" />
                     <h2 className="text-4xl md:text-5xl font-light text-black tracking-tight">
                       Furniture Installation
                     </h2>
@@ -216,7 +216,7 @@ export default function ServicesPage() {
                     </p>
                     <button
                       onClick={() => setActiveModal('furniture')}
-                      className="text-[#5e3aff] font-medium hover:text-[#4a2bc2] transition-colors flex items-center gap-2 group"
+                      className="text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
                       Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </button>
@@ -226,7 +226,7 @@ export default function ServicesPage() {
                 {/* Block 2: Architectural Glass/Walls */}
                 <FadeInSection delay={200}>
                   <div className="space-y-6">
-                    <div className="w-16 h-1 bg-[#5e3aff] rounded-full mb-6" />
+                    <div className="w-16 h-1 bg-brand-500 rounded-full mb-6" />
                     <h2 className="text-4xl md:text-5xl font-light text-black tracking-tight">
                       Architectural Glass/Walls
                     </h2>
@@ -235,7 +235,7 @@ export default function ServicesPage() {
                     </p>
                     <button
                       onClick={() => setActiveModal('glass')}
-                      className="text-[#5e3aff] font-medium hover:text-[#4a2bc2] transition-colors flex items-center gap-2 group"
+                      className="text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
                       Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
                     </button>
@@ -260,12 +260,12 @@ export default function ServicesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {specializedServices.map((service, idx) => (
                 <FadeInSection key={idx} delay={idx * 100}>
-                  <div className="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-[#5e3aff]/20 h-full flex flex-col">
+                  <div className="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-brand-500/20 h-full flex flex-col">
                     <div className="w-12 h-12 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center text-yellow-600">
                       {/* Icon Placeholder */}
                       <span className="text-xl">★</span>
                     </div>
-                    <h3 className="text-2xl font-semibold mb-4 text-black group-hover:text-[#5e3aff] transition-colors">
+                    <h3 className="text-2xl font-semibold mb-4 text-black group-hover:text-brand-500 transition-colors">
                       {service.title}
                     </h3>
                     <p className="text-gray-600 leading-relaxed flex-grow">
@@ -279,7 +279,7 @@ export default function ServicesPage() {
         </section>
 
         {/* --- Section 3: Logistics & Support (Dark) --- */}
-        <section className="w-full py-24 px-6 bg-[#1e0033] text-white relative overflow-hidden">
+        <section className="w-full py-24 px-6 bg-brand-900 text-white relative overflow-hidden">
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
 
@@ -321,14 +321,14 @@ export default function ServicesPage() {
         >
           <div className="space-y-10">
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-4">Our Process</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Our Process</h4>
               <p className="text-lg text-gray-700">
                 We are involved in the whole process from field dimensions to punch lists. Our project managers work closely with your team to ensure every detail is accounted for. We verify site conditions, coordinate delivery schedules, and manage the installation with precision to minimize downtime and ensure a flawless execution.
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-6">Manufacturers & Systems</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Manufacturers & Systems</h4>
               <p className="mb-6 text-lg text-gray-700">
                 Our certified installers are experienced with a wide range of furniture systems and products from leading manufacturers, including:
               </p>
@@ -336,10 +336,10 @@ export default function ServicesPage() {
                 {furnitureManufacturers.map((brand, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-[#5e3aff]/5 transition-colors duration-300 group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
                   >
-                    <span className="w-2 h-2 bg-[#5e3aff] rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-[#5e3aff] transition-colors">{brand}</span>
+                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
+                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{brand}</span>
                   </div>
                 ))}
               </div>
@@ -354,14 +354,14 @@ export default function ServicesPage() {
         >
           <div className="space-y-10">
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-4">Modern Glass Solutions</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Modern Glass Solutions</h4>
               <p className="text-lg text-gray-700">
                 Create inspiring workspaces with state-of-the-art glass wall systems. Our expert installers bring precision and care to every project, from office fronts and conference rooms to acoustic phone booths and collaborative spaces. We transform environments with transparent, modern aesthetics that promote openness while providing necessary privacy and sound control.
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-6">Glass Systems & Manufacturers</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Glass Systems & Manufacturers</h4>
               <p className="mb-6 text-lg text-gray-700">
                 We specialize in installing premium architectural glass systems from industry-leading manufacturers:
               </p>
@@ -369,10 +369,10 @@ export default function ServicesPage() {
                 {glassSystems.map((system, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-[#5e3aff]/5 transition-colors duration-300 group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
                   >
-                    <span className="w-2 h-2 bg-[#5e3aff] rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-[#5e3aff] transition-colors">{system}</span>
+                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
+                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{system}</span>
                   </div>
                 ))}
               </div>
@@ -387,14 +387,14 @@ export default function ServicesPage() {
         >
           <div className="space-y-10">
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-4">Seamless Transitions</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Seamless Transitions</h4>
               <p className="text-lg text-gray-700">
                 Moving your office shouldn't mean pausing your business. Our relocation experts handle every aspect of the move, from detailed planning and packing to secure transport and efficient setup at your new location. We ensure your technology, furniture, and files are moved safely and organized exactly how you need them.
               </p>
             </div>
 
             <div>
-              <h4 className="text-2xl font-semibold text-[#5e3aff] mb-6">Relocation Services</h4>
+              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Relocation Services</h4>
               <p className="mb-6 text-lg text-gray-700">
                 We offer a comprehensive suite of relocation services tailored to your specific needs:
               </p>
@@ -409,10 +409,10 @@ export default function ServicesPage() {
                 ].map((service, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-[#5e3aff]/5 transition-colors duration-300 group"
+                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
                   >
-                    <span className="w-2 h-2 bg-[#5e3aff] rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-[#5e3aff] transition-colors">{service}</span>
+                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
+                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{service}</span>
                   </div>
                 ))}
               </div>

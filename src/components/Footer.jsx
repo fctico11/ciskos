@@ -4,7 +4,7 @@ import { FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
     return (
-        <footer className="bg-[#0f001f] text-white pt-16 pb-8 px-6 md:px-16 w-full">
+        <footer className="bg-brand-950 text-white pt-16 pb-8 px-6 md:px-16 w-full">
             <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12">
 
                 {/* Logo + Description */}
@@ -31,7 +31,7 @@ export default function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="no-underline-hover w-9 h-9 rounded-full bg-white/10 flex items-center justify-center 
-                                       transition-all hover:bg-white hover:text-[#5e3aff]"
+                                       transition-all hover:bg-white hover:text-brand-500"
                         >
                             <FaInstagram className="text-lg" />
                         </a>
@@ -41,7 +41,7 @@ export default function Footer() {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="no-underline-hover w-9 h-9 rounded-full bg-white/10 flex items-center justify-center 
-                                       transition-all hover:bg-white hover:text-[#5e3aff]"
+                                       transition-all hover:bg-white hover:text-brand-500"
                         >
                             <FaLinkedin className="text-lg" />
                         </a>

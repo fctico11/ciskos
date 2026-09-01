@@ -26,7 +26,7 @@ export default function Header() {
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
         scrolled && window.innerWidth >= 768
-          ? "bg-[#1e0033]/80 backdrop-blur-md"
+          ? "bg-brand-900/80 backdrop-blur-md"
           : "bg-transparent"
       }`}
     >
@@ -55,7 +55,7 @@ export default function Header() {
           className="md:hidden absolute right-2 top-[0.4rem]
                      text-white text-2xl w-11 h-11 rounded-full
                      flex items-center justify-center
-                     bg-[#5e3aff55] backdrop-blur-md
+                     bg-brand-500/35 backdrop-blur-md
                      shadow-sm border border-white/10"
         >
           ☰
@@ -64,7 +64,7 @@ export default function Header() {
 
       {/* 📱 Mobile Drawer */}
       <div
-        className={`fixed top-0 left-0 w-full h-full bg-[#1e0033]/90 backdrop-blur-md transition-transform duration-500 z-50 flex flex-col items-center justify-center space-y-6 ${
+        className={`fixed top-0 left-0 w-full h-full bg-brand-900/90 backdrop-blur-md transition-transform duration-500 z-50 flex flex-col items-center justify-center space-y-6 ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -73,7 +73,7 @@ export default function Header() {
           onClick={() => setIsOpen(false)}
           className="absolute top-6 right-6 text-white text-3xl
                      w-10 h-10 rounded-full flex items-center justify-center
-                     bg-[#5e3aff33] backdrop-blur-sm border border-white/10 shadow-sm"
+                     bg-brand-500/20 backdrop-blur-sm border border-white/10 shadow-sm"
         >
           ×
         </button>
@@ -97,7 +97,7 @@ export default function Header() {
                 text-white text-xl relative pb-1 
                 ${isActive ? "font-semibold" : ""}
                 ${isActive 
-                  ? "no-underline-hover after:w-full after:h-[2px] after:bg-[#b499ff] after:absolute after:left-0 after:-bottom-1 after:rounded-full"
+                  ? "no-underline-hover after:w-full after:h-[2px] after:bg-brand-400 after:absolute after:left-0 after:-bottom-1 after:rounded-full"
                   : ""
                 }
               `}

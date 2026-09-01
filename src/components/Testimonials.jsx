@@ -58,7 +58,7 @@ export default function Testimonials() {
 
                 {/* Right: Slider */}
                 <div className="md:w-7/12">
-                    <div className="relative bg-[#f9f6f2] border border-[#5e3aff26] rounded-2xl p-6 md:p-8 shadow-sm overflow-hidden">
+                    <div className="relative bg-brand-50 border border-brand-500/15 rounded-2xl p-6 md:p-8 shadow-sm overflow-hidden">
                         <div className="flex flex-col justify-between min-h-[220px] md:min-h-[210px]">
                             {/* Quote */}
                             <p className="text-gray-800 text-sm md:text-base leading-relaxed mb-6 transition-all duration-300 ease-out">
@@ -68,7 +68,7 @@ export default function Testimonials() {
                             {/* Name / Role + Controls */}
                             <div>
                                 <div className="flex flex-col gap-0.5">
-                                    <span className="text-sm md:text-base font-medium text-[#493423]">
+                                    <span className="text-sm md:text-base font-medium text-brand-900">
                                         {testimonials[activeIndex].name}
                                     </span>
                                     <span className="text-xs md:text-sm text-gray-600">
@@ -84,7 +84,7 @@ export default function Testimonials() {
                                         <button
                                             type="button"
                                             onClick={handlePrev}
-                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-[#5e3aff] hover:text-[#5e3aff] transition-colors"
+                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-brand-500 hover:text-brand-500 transition-colors"
                                             aria-label="Previous testimonial"
                                         >
                                             ←
@@ -92,7 +92,7 @@ export default function Testimonials() {
                                         <button
                                             type="button"
                                             onClick={handleNext}
-                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-[#5e3aff] hover:text-[#5e3aff] transition-colors"
+                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-brand-500 hover:text-brand-500 transition-colors"
                                             aria-label="Next testimonial"
                                         >
                                             →
@@ -108,7 +108,7 @@ export default function Testimonials() {
                                                 onClick={() => setActiveIndex(i)}
                                                 className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
                                                     i === activeIndex
-                                                        ? "bg-[#5e3aff] w-5"
+                                                        ? "bg-brand-500 w-5"
                                                         : "bg-gray-300"
                                                 }`}
                                                 aria-label={`Go to testimonial ${i + 1}`}

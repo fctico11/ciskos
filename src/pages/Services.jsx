@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Cta from '../components/Cta';
 import Reveal from '../components/Reveal';
@@ -46,19 +47,6 @@ const logisticsServices = [
     title: 'Disposal & Liquidation',
     description: 'Responsible lifecycle management. Environmentally conscious disposal and value recovery services.',
   },
-];
-
-const furnitureManufacturers = [
-  'Herman Miller',
-  'Steelcase',
-  'Knoll',
-  'Haworth',
-  'Teknion',
-  'Allsteel',
-  'Kimball',
-  'National',
-  'Bernhardt',
-  'Davis',
 ];
 
 const glassSystems = [
@@ -185,12 +173,12 @@ export default function ServicesPage() {
                     <p className="text-lg text-gray-600 leading-relaxed">
                       Precision installation for all workspace elements. From ancillary furniture and workstations to complex panel systems and lockers, we ensure every piece is placed to perfection. Our team is trained to handle products from all major manufacturers with care and efficiency.
                     </p>
-                    <button
-                      onClick={() => setActiveModal('furniture')}
-                      className="text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
+                    <Link
+                      to="/services/furniture-installation"
+                      className="no-underline-hover after:hidden text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
                       Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
-                    </button>
+                    </Link>
                   </div>
                 </Reveal>
 
@@ -285,39 +273,6 @@ export default function ServicesPage() {
         <Cta />
 
         {/* --- Modals --- */}
-        <ServiceModal
-          isOpen={activeModal === 'furniture'}
-          onClose={() => setActiveModal(null)}
-          title="Furniture Installation"
-        >
-          <div className="space-y-10">
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Our Process</h4>
-              <p className="text-lg text-gray-700">
-                We are involved in the whole process from field dimensions to punch lists. Our project managers work closely with your team to ensure every detail is accounted for. We verify site conditions, coordinate delivery schedules, and manage the installation with precision to minimize downtime and ensure a flawless execution.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Manufacturers & Systems</h4>
-              <p className="mb-6 text-lg text-gray-700">
-                Our certified installers are experienced with a wide range of furniture systems and products from leading manufacturers, including:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {furnitureManufacturers.map((brand, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
-                  >
-                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{brand}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </ServiceModal>
-
         <ServiceModal
           isOpen={activeModal === 'glass'}
           onClose={() => setActiveModal(null)}

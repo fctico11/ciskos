@@ -17,11 +17,10 @@ export default function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      if (window.innerWidth >= 768) {
-        setScrolled(window.scrollY > 10);
-      }
+      setScrolled(window.scrollY > 10);
     };
     window.addEventListener("scroll", handleScroll);
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -34,7 +33,7 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 w-full z-50 transition-colors duration-300 ${
-        scrolled && window.innerWidth >= 768
+        scrolled
           ? "bg-brand-900/80 backdrop-blur-md"
           : "bg-transparent"
       }`}

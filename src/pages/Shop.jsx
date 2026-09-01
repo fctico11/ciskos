@@ -59,7 +59,7 @@ export default function Shop() {
                                     />
                                     <div className="p-4">
                                         <h2 className="text-lg font-semibold text-black mb-2">{item.Title}</h2>
-                                        <p className="text-purple-700 font-bold text-lg">${item.Price}</p>
+                                        <p className="text-brand-600 font-bold text-lg">${item.Price}</p>
                                     </div>
 
                                     {/* Hover Overlay */}

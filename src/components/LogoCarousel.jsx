@@ -44,7 +44,7 @@ export default function LogoCarousel() {
                     className="w-24 h-24 md:w-28 md:h-28 object-contain relative z-10"
                   />
                   {/* Glowing background */}
-                  <div className="absolute inset-0 rounded-full blur-3xl bg-purple-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
+                  <div className="absolute inset-0 rounded-full blur-3xl bg-brand-500/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0" />
                 </div>
               </div>
             ))}

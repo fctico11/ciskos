@@ -68,7 +68,7 @@ export default function ProjectsPreview() {
                                 group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-brand-500/20
                                 transition-all duration-700 ease-in-out
                                 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'}
-                                hover:shadow-purple-400/40 hover:shadow-lg hover:-translate-y-1
+                                hover:shadow-brand-400/40 hover:shadow-lg hover:-translate-y-1
                             `}
                             style={{ transitionDelay: `${index * 150}ms` }}
                         >

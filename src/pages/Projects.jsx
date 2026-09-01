@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
 import Cta from '../components/Cta';
 import ProjectCase from '../components/ProjectCase';
 import { projects, orderImages } from '../data/projects';
@@ -45,8 +44,6 @@ export default function Projects() {
           content="See completed office furniture installation and DIRTT buildout projects by Ciskos, including Clariant and Ted Moudis Associates at the Chrysler Building."
         />
       </Helmet>
-
-      <Header />
 
       {/* INTRO SECTION */}
       <section className="w-full bg-brand-900 text-white px-6 pt-[100px] pb-[40px] relative overflow-hidden min-h-[280px]">

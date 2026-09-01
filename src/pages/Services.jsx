@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
 import Cta from '../components/Cta';
 import Reveal from '../components/Reveal';
 import coolshot from '../assets/projects/tma/coolshot.webp';
@@ -136,8 +135,6 @@ export default function ServicesPage() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
-        <Header />
-
         {/* --- Hero Section --- */}
         {/* Reduced top padding based on user feedback */}
         <section className="w-full bg-brand-900 text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">

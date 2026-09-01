@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
 import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaLinkedin, FaInstagram } from 'react-icons/fa';
-import contactBg from '../assets/projects/tma/coolshot.webp';
 import { DotLottiePlayer } from '@dotlottie/react-player';
 import SuccessAnimation from '../assets/lottie/Success.lottie';
 
@@ -90,8 +88,6 @@ export default function Contact() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden flex flex-col font-sans">
-        <Header />
-
         {/* --- HERO SECTION --- */}
         {/* Mobile: Standard Padding. Desktop: Taller for overlap effect. */}
         <section className="w-full bg-brand-900 text-white px-6 pt-[140px] md:pt-[180px] pb-[60px] lg:pb-[180px] relative overflow-hidden">

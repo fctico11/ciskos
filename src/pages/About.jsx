@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import Header from '../components/Header';
 import Cta from '../components/Cta';
 import Reveal from '../components/Reveal';
 import officeImage from '../assets/projects/TMAPrivateOffice.webp';
@@ -22,8 +21,6 @@ export default function About() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
-        <Header />
-
         {/* --- Hero Section --- */}
         <section className="w-full bg-brand-900 text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
           <div className="max-w-4xl mx-auto text-center relative z-10">

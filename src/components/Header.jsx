@@ -1,5 +1,14 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { HiBars3, HiXMark } from "react-icons/hi2";
+
+const navLinks = [
+  { to: "/", label: "Home" },
+  { to: "/services", label: "Services" },
+  { to: "/projects", label: "Projects" },
+  { to: "/about", label: "About" },
+  { to: "/shop", label: "Shop" },
+];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -17,7 +26,7 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close drawer automatically on route change
+  // Close menu automatically on route change
   useEffect(() => {
     setIsOpen(false);
   }, [location.pathname]);
@@ -49,73 +58,59 @@ export default function Header() {
           Contact
         </Link>
 
-        {/* Mobile Burger Icon */}
+        {/* Mobile Menu Toggle */}
         <button
-          onClick={() => setIsOpen(true)}
+          onClick={() => setIsOpen((open) => !open)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
           className="md:hidden absolute right-2 top-[0.4rem]
-                     text-white text-2xl w-11 h-11 rounded-full
+                     text-white w-11 h-11 rounded-full
                      flex items-center justify-center
                      bg-brand-500/35 backdrop-blur-md
                      shadow-sm border border-white/10"
         >
-          ☰
+          {isOpen ? <HiXMark className="w-6 h-6" /> : <HiBars3 className="w-6 h-6" />}
         </button>
       </div>
 
-      {/* 📱 Mobile Drawer */}
+      {/* Mobile menu backdrop */}
       <div
-        className={`fixed top-0 left-0 w-full h-full bg-brand-900/90 backdrop-blur-md transition-transform duration-500 z-50 flex flex-col items-center justify-center space-y-6 ${
-          isOpen ? "translate-x-0" : "translate-x-full"
+        onClick={() => setIsOpen(false)}
+        className={`md:hidden fixed inset-0 -z-10 bg-black/40 transition-opacity duration-300 ${
+          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+      />
+
+      {/* Mobile dropdown panel */}
+      <div
+        className={`md:hidden absolute top-full left-0 w-full bg-brand-900/95 backdrop-blur-md rounded-b-2xl shadow-xl overflow-hidden transition-all duration-300 ease-out ${
+          isOpen ? "max-h-[420px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        {/* Close Button */}
-        <button
-          onClick={() => setIsOpen(false)}
-          className="absolute top-6 right-6 text-white text-3xl
-                     w-10 h-10 rounded-full flex items-center justify-center
-                     bg-brand-500/20 backdrop-blur-sm border border-white/10 shadow-sm"
-        >
-          ×
-        </button>
+        <nav className="flex flex-col px-6 py-2">
+          {navLinks.map((link) => {
+            const isActive = location.pathname === link.to;
 
-        {/* Drawer Links */}
-        {[
-          { to: "/", label: "Home" },
-          { to: "/services", label: "Services" },
-          { to: "/projects", label: "Projects" },
-          { to: "/about", label: "About" },
-          { to: "/shop", label: "Shop" },
-        ].map((link) => {
-          const isActive = location.pathname === link.to;
+            return (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={`no-underline-hover after:hidden text-lg py-3 border-b border-white/10 last:border-b-0 text-left ${
+                  isActive ? "text-white font-semibold" : "text-white/80"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
 
-          return (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setIsOpen(false)}
-              className={`
-                text-white text-xl relative pb-1 
-                ${isActive ? "font-semibold" : ""}
-                ${isActive 
-                  ? "no-underline-hover after:w-full after:h-[2px] after:bg-brand-400 after:absolute after:left-0 after:-bottom-1 after:rounded-full"
-                  : ""
-                }
-              `}
-            >
-              
-              {link.label}
-            </Link>
-          );
-        })}
-
-        {/* Drawer Contact — NEVER underlined */}
-        <Link
-          to="/contact"
-          onClick={() => setIsOpen(false)}
-          className="no-underline-hover border border-white px-4 py-1 rounded-md text-white hover:bg-white hover:text-black transition"
-        >
-          Contact
-        </Link>
+          <Link
+            to="/contact"
+            className="no-underline-hover self-start mt-4 mb-4 border border-white px-4 py-1.5 rounded-md text-white hover:bg-white hover:text-black transition"
+          >
+            Contact
+          </Link>
+        </nav>
       </div>
     </header>
   );

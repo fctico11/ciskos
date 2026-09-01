@@ -36,19 +36,20 @@ export default function Home() {
 
             {/* Hero Section */}
             <section
-                className="relative w-screen h-screen bg-cover bg-center flex flex-col items-center justify-start pt-28 md:pt-32 text-center"
+                className="relative w-screen h-[100svh] md:h-screen bg-cover bg-center flex flex-col items-center justify-end md:justify-start pt-0 md:pt-32 text-center overflow-hidden"
                 style={{ backgroundImage: `url(${heroBg})` }}
             >
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-black/50 md:bg-black/40 z-0" />
+                {/* Overlay — bottom-weighted poster scrim on mobile, original top wash on desktop */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent md:hidden z-0" />
+                <div className="hidden md:block absolute inset-0 bg-black/40 z-0" />
 
-                {/* Content with gradient background */}
-                <div className="relative z-10 flex flex-col items-center space-y-4 px-4
-                                bg-gradient-to-b from-black/30 via-black/20 to-transparent
-                                rounded-xl p-4 md:p-6">
-                    
+                {/* Content */}
+                <div className="relative z-10 flex flex-col items-center space-y-3 md:space-y-4 px-6 pb-14 md:pb-0
+                                md:bg-gradient-to-b md:from-black/30 md:via-black/20 md:to-transparent
+                                md:rounded-xl md:p-6">
+
                     {/* Logo */}
-                    <div className="w-40 md:w-48 aspect-[1/1] relative animate-fade-zoom-slow">
+                    <div className="w-28 md:w-48 aspect-[1/1] relative animate-fade-zoom-slow">
                         <img
                             src={logo}
                             alt="Ciskos Logo"
@@ -84,18 +85,6 @@ export default function Home() {
                     >
                         Get a Quote
                     </Link>
-                </div>
-
-                {/* Scroll Indicator */}
-                <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full
-                                    bg-white/15 backdrop-blur-sm border border-white/20
-                                    shadow-[0_0_8px_rgba(255,255,255,0.35)]
-                                    animate-bounce">
-                        <span className="text-white text-2xl leading-none opacity-90 drop-shadow">
-                            ↓
-                        </span>
-                    </div>
                 </div>
             </section>
 

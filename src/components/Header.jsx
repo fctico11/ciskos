@@ -50,7 +50,7 @@ export default function Header() {
         </Link>
 
         {/* Mobile Nav — same horizontal word treatment as desktop, just smaller */}
-        <nav className="flex md:hidden flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] font-medium text-white w-full">
+        <nav className="flex md:hidden flex-wrap items-center justify-center gap-x-3.5 gap-y-1.5 text-[13px] font-medium uppercase tracking-wide text-white w-full drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]">
           {navLinks.map((link) => (
             <Link key={link.to} to={link.to} className="desktop-link whitespace-nowrap">
               {link.label}
@@ -58,7 +58,7 @@ export default function Header() {
           ))}
           <Link
             to="/contact"
-            className="no-underline-hover whitespace-nowrap border border-white px-2 py-0.5 rounded-md text-white"
+            className="no-underline-hover whitespace-nowrap border border-white/80 backdrop-blur-md bg-white/10 px-3 py-1 rounded-full text-white shadow-sm transition-colors hover:bg-white hover:text-brand-900"
           >
             Contact
           </Link>

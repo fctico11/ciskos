@@ -1,42 +1,28 @@
-import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
-import livingWallCloseup from '../assets/projects/IMG_1133.webp';
-import breakoutLounge from '../assets/projects/IMG_1145.webp';
-import glassCorridor from '../assets/projects/breathewall2.webp';
-import onSiteInstall from '../assets/projects/Breathewall.webp';
-import clariantReception from '../assets/projects/IMG_1141.webp';
-import tmaConferenceRoom from '../assets/projects/TMAPrivateOffice.webp';
+import conference1 from '../assets/projects/misc/conference1.webp';
+import conference2 from '../assets/projects/misc/conference2.webp';
+import glassfront1 from '../assets/projects/misc/glassfront1.webp';
+import po1 from '../assets/projects/misc/po1.webp';
+import po2 from '../assets/projects/misc/po2.webp';
+import po4 from '../assets/projects/misc/po4.webp';
+import po5 from '../assets/projects/misc/po5.webp';
+import po7 from '../assets/projects/misc/po7.webp';
+import ws1 from '../assets/projects/misc/ws1.webp';
+import ws2 from '../assets/projects/misc/ws2.webp';
+import ws3 from '../assets/projects/misc/ws3.webp';
 
 const photos = [
-  {
-    src: livingWallCloseup,
-    caption: 'Living wall installation — closeup',
-    span: 'row-span-2',
-  },
-  {
-    src: breakoutLounge,
-    caption: 'Breakout & collaboration lounge',
-    span: 'col-span-2',
-  },
-  {
-    src: glassCorridor,
-    caption: 'Glass-front office corridor',
-  },
-  {
-    src: onSiteInstall,
-    caption: 'On-site during installation',
-    span: 'row-span-2',
-  },
-  {
-    src: clariantReception,
-    caption: 'Clariant — reception & welcome wall',
-    to: '/projects#clariant',
-  },
-  {
-    src: tmaConferenceRoom,
-    caption: 'Ted Moudis Associates — private conference room',
-    to: '/projects#ted-moudis',
-  },
+  { src: conference1, caption: 'Conference room' },
+  { src: conference2, caption: 'Boardroom seating for twelve', span: 'col-span-2' },
+  { src: glassfront1, caption: 'Glass-front conference room' },
+  { src: po1, caption: 'Private office' },
+  { src: po2, caption: 'Private office with wall-mounted storage' },
+  { src: ws1, caption: 'Open workstation neighborhood' },
+  { src: po4, caption: 'Private office' },
+  { src: po5, caption: 'Private office — height-adjustable desk' },
+  { src: po7, caption: 'Executive private office' },
+  { src: ws3, caption: 'Open workstations, glass-topped panels', span: 'col-span-2' },
+  { src: ws2, caption: 'Open workstation neighborhood' },
 ];
 
 export default function ProjectGallery() {
@@ -51,36 +37,23 @@ export default function ProjectGallery() {
         </Reveal>
 
         <div className="grid grid-cols-2 md:grid-cols-4 grid-flow-dense gap-4 auto-rows-[160px] md:auto-rows-[220px]">
-          {photos.map((photo, idx) => {
-            const Wrapper = photo.to ? Link : 'div';
-            return (
-              <Reveal
-                key={photo.caption}
-                as="div"
-                delay={idx * 60}
-                className={`group relative rounded-xl overflow-hidden ${photo.span || ''}`}
-              >
-                <Wrapper
-                  {...(photo.to ? { to: photo.to, className: 'no-underline-hover after:hidden block w-full h-full' } : { className: 'block w-full h-full' })}
-                >
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
-                    <p className="text-white text-sm font-medium">{photo.caption}</p>
-                    {photo.to && (
-                      <span className="text-white/70 text-xs inline-flex items-center gap-1 mt-0.5">
-                        See the project <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-                      </span>
-                    )}
-                  </div>
-                </Wrapper>
-              </Reveal>
-            );
-          })}
+          {photos.map((photo, idx) => (
+            <Reveal
+              key={photo.caption + idx}
+              delay={idx * 60}
+              className={`group relative rounded-xl overflow-hidden ${photo.span || ''}`}
+            >
+              <img
+                src={photo.src}
+                alt={photo.caption}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-x-0 bottom-0 p-4 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                <p className="text-white text-sm font-medium">{photo.caption}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

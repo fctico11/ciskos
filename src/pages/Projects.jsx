@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Cta from '../components/Cta';
 import ProjectCase from '../components/ProjectCase';
+import ProjectGallery from '../components/ProjectGallery';
 import { projects, orderImages } from '../data/projects';
 
 // Auto-import all images per project folder (glob paths must stay literal for Vite)
@@ -77,6 +78,8 @@ export default function Projects() {
           </div>
         ))}
       </div>
+
+      <ProjectGallery />
 
       <Cta />
     </div>

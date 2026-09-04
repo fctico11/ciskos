@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Cta from '../components/Cta';
@@ -12,6 +12,7 @@ const specializedServices = [
     title: 'Office Relocation',
     description:
       'Seamless transitions for your evolving business. We manage every detail of your move—packing, transport, and setup—so you can focus on what matters most.',
+    to: '/services/office-relocation',
   },
   {
     title: 'Space Reconfiguration',
@@ -49,68 +50,10 @@ const logisticsServices = [
   },
 ];
 
-const glassSystems = [
-  'DIRTT',
-  'Falk',
-  'Tecno',
-  'Modernfold',
-  'NanaWall',
-  'Klein',
-];
-
-// --- Components ---
-
-const ServiceModal = ({ isOpen, onClose, title, children }) => {
-  if (!isOpen) return null;
-
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <div
-        className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300"
-        onClick={onClose}
-      />
-      <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-        {/* Background Gradient/Pattern */}
-
-
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 p-2 text-gray-400 hover:text-black transition-colors z-10"
-        >
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-
-        <div className="p-8 md:p-12">
-          <h3 className="text-3xl md:text-4xl font-light mb-6 text-black">{title}</h3>
-          <div className="text-gray-600 leading-relaxed space-y-6">
-            {children}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 export default function ServicesPage() {
-  const [activeModal, setActiveModal] = useState(null);
-
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (activeModal) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [activeModal]);
 
   return (
     <>
@@ -192,12 +135,12 @@ export default function ServicesPage() {
                     <p className="text-lg text-gray-600 leading-relaxed">
                       Transform your workspace with premium glass fronts and wall systems. We specialize in installing sophisticated architectural glass solutions including DIRTT, Falk, and Tecno systems—creating modern, transparent environments that enhance collaboration while maintaining acoustic privacy.
                     </p>
-                    <button
-                      onClick={() => setActiveModal('glass')}
-                      className="text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
+                    <Link
+                      to="/services/architectural-glass"
+                      className="no-underline-hover after:hidden text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
                       Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
-                    </button>
+                    </Link>
                   </div>
                 </Reveal>
 
@@ -217,9 +160,10 @@ export default function ServicesPage() {
             </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {specializedServices.map((service, idx) => (
-                <Reveal key={idx} delay={idx * 100}>
-                  <div className="group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-brand-500/20 h-full flex flex-col">
+              {specializedServices.map((service, idx) => {
+                const cardClassName = `group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-brand-500/20 h-full flex flex-col ${service.to ? 'no-underline-hover after:hidden' : ''}`;
+                const cardContent = (
+                  <>
                     <div className="w-12 h-12 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center text-yellow-600">
                       {/* Icon Placeholder */}
                       <span className="text-xl">★</span>
@@ -230,9 +174,26 @@ export default function ServicesPage() {
                     <p className="text-gray-600 leading-relaxed flex-grow">
                       {service.description}
                     </p>
-                  </div>
-                </Reveal>
-              ))}
+                    {service.to && (
+                      <span className="text-brand-500 font-medium mt-4 flex items-center gap-2 group">
+                        Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      </span>
+                    )}
+                  </>
+                );
+
+                return (
+                  <Reveal key={service.title} delay={idx * 100}>
+                    {service.to ? (
+                      <Link to={service.to} className={cardClassName}>
+                        {cardContent}
+                      </Link>
+                    ) : (
+                      <div className={cardClassName}>{cardContent}</div>
+                    )}
+                  </Reveal>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -271,81 +232,6 @@ export default function ServicesPage() {
         </section>
 
         <Cta />
-
-        {/* --- Modals --- */}
-        <ServiceModal
-          isOpen={activeModal === 'glass'}
-          onClose={() => setActiveModal(null)}
-          title="Architectural Glass/Walls"
-        >
-          <div className="space-y-10">
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Modern Glass Solutions</h4>
-              <p className="text-lg text-gray-700">
-                Create inspiring workspaces with state-of-the-art glass wall systems. Our expert installers bring precision and care to every project, from office fronts and conference rooms to acoustic phone booths and collaborative spaces. We transform environments with transparent, modern aesthetics that promote openness while providing necessary privacy and sound control.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Glass Systems & Manufacturers</h4>
-              <p className="mb-6 text-lg text-gray-700">
-                We specialize in installing premium architectural glass systems from industry-leading manufacturers:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {glassSystems.map((system, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
-                  >
-                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{system}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </ServiceModal>
-
-        <ServiceModal
-          isOpen={activeModal === 'relocation'}
-          onClose={() => setActiveModal(null)}
-          title="Office Relocation"
-        >
-          <div className="space-y-10">
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-4">Seamless Transitions</h4>
-              <p className="text-lg text-gray-700">
-                Moving your office shouldn't mean pausing your business. Our relocation experts handle every aspect of the move, from detailed planning and packing to secure transport and efficient setup at your new location. We ensure your technology, furniture, and files are moved safely and organized exactly how you need them.
-              </p>
-            </div>
-
-            <div>
-              <h4 className="text-2xl font-semibold text-brand-500 mb-6">Relocation Services</h4>
-              <p className="mb-6 text-lg text-gray-700">
-                We offer a comprehensive suite of relocation services tailored to your specific needs:
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {[
-                  'Project Management',
-                  'Packing & Unpacking',
-                  'IT & Server Relocation',
-                  'Furniture Disassembly/Reassembly',
-                  'Secure Crate Rental',
-                  'Post-Move Support'
-                ].map((service, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-brand-500/5 transition-colors duration-300 group"
-                  >
-                    <span className="w-2 h-2 bg-brand-500 rounded-full group-hover:scale-150 transition-transform" />
-                    <span className="text-xl font-medium text-gray-800 group-hover:text-brand-500 transition-colors">{service}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </ServiceModal>
-
       </div>
     </>
   );

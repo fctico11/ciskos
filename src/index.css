@@ -296,3 +296,20 @@
 .animate-modal-simple {
     animation: modal-simple 0.3s ease-out forwards;
 }
+
+/* --- Radar ping (service-area map) --- */
+@keyframes radar-ping {
+    0% {
+        transform: scale(0.3);
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+.animate-radar-ping {
+    animation: radar-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+}

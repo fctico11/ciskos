@@ -100,7 +100,7 @@ export default function LocationSection() {
                                     const tier = step.active.includes(state.code)
                                         ? 'fill-brand-900'
                                         : SERVED.has(state.code)
-                                            ? 'fill-brand-500'
+                                            ? 'fill-brand-800'
                                             : 'fill-brand-100';
                                     return (
                                         <path

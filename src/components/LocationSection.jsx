@@ -96,23 +96,29 @@ export default function LocationSection() {
                         >
                             <svg viewBox={viewBox.join(' ')} className="w-full h-full">
                                 <rect x="-200" y="-500" width="1400" height="1400" className="fill-brand-50" />
-                                {usStates.map((state) => {
-                                    const tier = step.active.includes(state.code)
-                                        ? 'fill-brand-900'
-                                        : SERVED.has(state.code)
-                                            ? 'fill-brand-800'
-                                            : 'fill-brand-100';
-                                    return (
-                                        <path
-                                            key={state.code}
-                                            d={state.d}
-                                            className={`${tier} transition-colors duration-700`}
-                                            stroke="white"
-                                            strokeWidth="1"
-                                            strokeLinejoin="round"
-                                        />
-                                    );
-                                })}
+                                {usStates.filter((state) => !step.active.includes(state.code)).map((state) => (
+                                    <path
+                                        key={state.code}
+                                        d={state.d}
+                                        className={`${SERVED.has(state.code) ? 'fill-brand-800' : 'fill-brand-100'} transition-colors duration-700`}
+                                        stroke="white"
+                                        strokeWidth="1"
+                                        strokeLinejoin="round"
+                                    />
+                                ))}
+
+                                {/* Active region rendered last, on top, with a glow so it reads as the clear focal point */}
+                                {usStates.filter((state) => step.active.includes(state.code)).map((state) => (
+                                    <path
+                                        key={state.code}
+                                        d={state.d}
+                                        className="fill-brand-900 transition-colors duration-700"
+                                        stroke="white"
+                                        strokeWidth="1.75"
+                                        strokeLinejoin="round"
+                                        style={{ filter: 'drop-shadow(0 0 10px rgba(124,92,255,0.75))' }}
+                                    />
+                                ))}
 
                                 {/* HQ beacon */}
                                 <circle cx={HQ.x} cy={HQ.y} r="9" className="fill-brand-400/50 animate-radar-ping" style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }} />

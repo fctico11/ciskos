@@ -9,10 +9,10 @@ const SERVED = new Set(['nj', 'ny', 'ct', 'pa', 'md']);
 // Overview shows the full contiguous US; each focus step tightens onto
 // that region. Sizes/positions are tuned by eye, not surveyed distances.
 const focusSteps = [
-    { key: 'overview', label: null, rotate: -3, scale: 1, viewBox: [9, -175, 930, 930] },
-    { key: 'tristate', label: 'Tri-State Area', rotate: -18, scale: 1.08, viewBox: [688, 53, 245, 245] },
-    { key: 'pa', label: 'Pennsylvania', rotate: -10, scale: 1.08, viewBox: [634, 94, 245, 245] },
-    { key: 'md', label: 'Maryland', rotate: -14, scale: 1.08, viewBox: [721, 145, 210, 210] },
+    { key: 'overview', label: null, rotate: -3, scale: 1, viewBox: [9, -175, 930, 930], active: [] },
+    { key: 'tristate', label: 'Tri-State Area', rotate: -18, scale: 1.08, viewBox: [688, 53, 245, 245], active: ['nj', 'ny', 'ct'] },
+    { key: 'pa', label: 'Pennsylvania', rotate: -10, scale: 1.08, viewBox: [634, 94, 245, 245], active: ['pa'] },
+    { key: 'md', label: 'Maryland', rotate: -14, scale: 1.08, viewBox: [721, 145, 210, 210], active: ['md'] },
 ];
 
 const legend = [
@@ -96,16 +96,23 @@ export default function LocationSection() {
                         >
                             <svg viewBox={viewBox.join(' ')} className="w-full h-full">
                                 <rect x="-200" y="-500" width="1400" height="1400" className="fill-brand-50" />
-                                {usStates.map((state) => (
-                                    <path
-                                        key={state.code}
-                                        d={state.d}
-                                        className={SERVED.has(state.code) ? 'fill-brand-900' : 'fill-brand-100'}
-                                        stroke="white"
-                                        strokeWidth="1"
-                                        strokeLinejoin="round"
-                                    />
-                                ))}
+                                {usStates.map((state) => {
+                                    const tier = step.active.includes(state.code)
+                                        ? 'fill-brand-900'
+                                        : SERVED.has(state.code)
+                                            ? 'fill-brand-500'
+                                            : 'fill-brand-100';
+                                    return (
+                                        <path
+                                            key={state.code}
+                                            d={state.d}
+                                            className={`${tier} transition-colors duration-700`}
+                                            stroke="white"
+                                            strokeWidth="1"
+                                            strokeLinejoin="round"
+                                        />
+                                    );
+                                })}
 
                                 {/* HQ beacon */}
                                 <circle cx={HQ.x} cy={HQ.y} r="9" className="fill-brand-400/50 animate-radar-ping" style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }} />

@@ -6,13 +6,16 @@ import { usStates } from '../data/usStates';
 const SERVED = new Set(['nj', 'ny', 'ct', 'pa', 'md']);
 
 // viewBox crops [x, y, width, height] in the map's own 0 0 950 580 space.
-// Overview shows the full contiguous US; each focus step tightens onto
-// that region. Sizes/positions are tuned by eye, not surveyed distances.
+// Each is a square centered on the true centroid of its active state(s)
+// (computed from the actual path data, not eyeballed), sized so the whole
+// region sits well inside the circular frame instead of drifting off-center.
+// Overview's box is sized to the full map's circumscribing radius so no
+// coastline gets clipped by the circle.
 const focusSteps = [
-    { key: 'overview', label: null, rotate: -2, scale: 1, viewBox: [9, -175, 930, 930], active: [] },
-    { key: 'tristate', label: 'Tri-State Area', rotate: -9, scale: 1.08, viewBox: [688, 53, 245, 245], active: ['nj', 'ny', 'ct'] },
-    { key: 'pa', label: 'Pennsylvania', rotate: -6, scale: 1.08, viewBox: [634, 94, 245, 245], active: ['pa'] },
-    { key: 'md', label: 'Maryland', rotate: -7, scale: 1.08, viewBox: [721, 145, 210, 210], active: ['md'] },
+    { key: 'overview', label: null, rotate: -2, scale: 1, viewBox: [-62, -247, 1074, 1074], active: [] },
+    { key: 'tristate', label: 'Tri-State Area', rotate: -9, scale: 1.08, viewBox: [684, 48, 253, 253], active: ['nj', 'ny', 'ct'] },
+    { key: 'pa', label: 'Pennsylvania', rotate: -6, scale: 1.08, viewBox: [696, 120, 178, 178], active: ['pa'] },
+    { key: 'md', label: 'Maryland', rotate: -7, scale: 1.08, viewBox: [731, 178, 139, 139], active: ['md'] },
 ];
 
 const legend = [
@@ -124,6 +127,35 @@ export default function LocationSection() {
                                         style={{ filter: 'drop-shadow(0 0 10px rgba(124,92,255,0.75))' }}
                                     />
                                 ))}
+
+                                {/* Coverage sweep: on the nationwide overview, a slow ring pulses out from HQ
+                                    across the whole map to read as "available everywhere," not just a static view */}
+                                {step.key === 'overview' && (
+                                    <>
+                                        <circle
+                                            cx={HQ.x}
+                                            cy={HQ.y}
+                                            r="16"
+                                            fill="none"
+                                            stroke="rgba(124,92,255,0.5)"
+                                            strokeWidth="2.5"
+                                            vectorEffect="non-scaling-stroke"
+                                            className="animate-coverage-ping"
+                                            style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }}
+                                        />
+                                        <circle
+                                            cx={HQ.x}
+                                            cy={HQ.y}
+                                            r="16"
+                                            fill="none"
+                                            stroke="rgba(124,92,255,0.5)"
+                                            strokeWidth="2.5"
+                                            vectorEffect="non-scaling-stroke"
+                                            className="animate-coverage-ping"
+                                            style={{ transformOrigin: `${HQ.x}px ${HQ.y}px`, animationDelay: '1.75s' }}
+                                        />
+                                    </>
+                                )}
 
                                 {/* HQ beacon */}
                                 <circle cx={HQ.x} cy={HQ.y} r="9" className="fill-brand-400/50 animate-radar-ping" style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }} />

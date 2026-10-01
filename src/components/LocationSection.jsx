@@ -66,12 +66,15 @@ function useTweenedViewBox(target, duration = 1400) {
 export default function LocationSection() {
     const [stepIndex, setStepIndex] = useState(0);
 
+    // Restarting on every stepIndex change (not just on mount) means a manual
+    // legend click gets the full dwell time before the auto-cycle resumes,
+    // instead of the pre-existing timer firing moments later and skipping past it.
     useEffect(() => {
         const id = setInterval(() => {
             setStepIndex((i) => (i + 1) % focusSteps.length);
         }, 3600);
         return () => clearInterval(id);
-    }, []);
+    }, [stepIndex]);
 
     const step = focusSteps[stepIndex];
     const viewBox = useTweenedViewBox(step.viewBox);
@@ -80,14 +83,11 @@ export default function LocationSection() {
         <section className="w-full bg-brand-50 py-16 md:py-24 px-6 md:px-16 text-black overflow-hidden">
             <div className="max-w-5xl mx-auto">
 
-                {/* Title & Subtitle */}
+                {/* Title */}
                 <Reveal className="text-center mb-12">
                     <h2 className="relative text-black text-4xl md:text-5xl font-light tracking-tight">
                         Areas We Serve
                     </h2>
-                    <p className="text-gray-600 mt-2 h-6 transition-all duration-500">
-                        {step.label ? `Now focusing on ${step.label}` : 'Broadcasting from our Elizabeth, NJ headquarters'}
-                    </p>
                 </Reveal>
 
                 {/* Globe */}
@@ -127,35 +127,6 @@ export default function LocationSection() {
                                         style={{ filter: 'drop-shadow(0 0 10px rgba(124,92,255,0.75))' }}
                                     />
                                 ))}
-
-                                {/* Coverage sweep: on the nationwide overview, a slow ring pulses out from HQ
-                                    across the whole map to read as "available everywhere," not just a static view */}
-                                {step.key === 'overview' && (
-                                    <>
-                                        <circle
-                                            cx={HQ.x}
-                                            cy={HQ.y}
-                                            r="16"
-                                            fill="none"
-                                            stroke="rgba(124,92,255,0.5)"
-                                            strokeWidth="2.5"
-                                            vectorEffect="non-scaling-stroke"
-                                            className="animate-coverage-ping"
-                                            style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }}
-                                        />
-                                        <circle
-                                            cx={HQ.x}
-                                            cy={HQ.y}
-                                            r="16"
-                                            fill="none"
-                                            stroke="rgba(124,92,255,0.5)"
-                                            strokeWidth="2.5"
-                                            vectorEffect="non-scaling-stroke"
-                                            className="animate-coverage-ping"
-                                            style={{ transformOrigin: `${HQ.x}px ${HQ.y}px`, animationDelay: '1.75s' }}
-                                        />
-                                    </>
-                                )}
 
                                 {/* HQ beacon */}
                                 <circle cx={HQ.x} cy={HQ.y} r="9" className="fill-brand-400/50 animate-radar-ping" style={{ transformOrigin: `${HQ.x}px ${HQ.y}px` }} />

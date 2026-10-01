@@ -89,10 +89,15 @@ export default function LocationSection() {
 
                 {/* Globe */}
                 <Reveal delay={150} className="relative w-full max-w-md mx-auto">
-                    <div className="relative aspect-square rounded-full overflow-hidden shadow-[0_35px_70px_-20px_rgba(30,0,51,0.45)] bg-white">
+                    <div
+                        className="relative aspect-square rounded-full overflow-hidden shadow-[0_35px_70px_-20px_rgba(30,0,51,0.45)] bg-white"
+                        style={{ perspective: '700px' }}
+                    >
+                        {/* Slow continuous idle sway so the sphere always feels like it's turning, not just tilting between steps */}
+                        <div className="absolute inset-0 animate-globe-sway" style={{ transformStyle: 'preserve-3d' }}>
                         <div
                             className="absolute inset-0 transition-transform duration-[1400ms] ease-in-out"
-                            style={{ transform: `perspective(900px) rotateY(${step.rotate}deg) scale(${step.scale})` }}
+                            style={{ transform: `rotateY(${step.rotate}deg) scale(${step.scale})` }}
                         >
                             <svg viewBox={viewBox.join(' ')} className="w-full h-full">
                                 <rect x="-200" y="-500" width="1400" height="1400" className="fill-brand-50" />
@@ -125,15 +130,21 @@ export default function LocationSection() {
                                 <circle cx={HQ.x} cy={HQ.y} r="4" fill="white" />
                             </svg>
                         </div>
+                        </div>
 
-                        {/* Sphere shading overlay */}
+                        {/* Sphere shading: fixed "light source" highlight/shadow plus edge-to-edge limb
+                            darkening, so the surface reads as curved no matter how the map underneath is rotated */}
                         <div
                             className="absolute inset-0 pointer-events-none"
                             style={{
-                                background: 'radial-gradient(circle at 32% 28%, rgba(255,255,255,0.35) 0%, rgba(255,255,255,0) 35%), radial-gradient(circle at 68% 75%, rgba(30,0,51,0.35) 0%, rgba(30,0,51,0) 55%)',
+                                background: [
+                                    'radial-gradient(circle at 30% 26%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 30%)',
+                                    'radial-gradient(circle at 72% 80%, rgba(18,0,26,0.5) 0%, rgba(18,0,26,0) 55%)',
+                                    'radial-gradient(circle, transparent 46%, rgba(18,0,26,0.6) 100%)',
+                                ].join(', '),
                             }}
                         />
-                        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-brand-900/10 pointer-events-none" />
+                        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-brand-900/20 pointer-events-none" />
                     </div>
 
                     {/* Focused region label */}

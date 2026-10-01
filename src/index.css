@@ -313,3 +313,18 @@
 .animate-radar-ping {
     animation: radar-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
+
+/* --- Globe idle sway (service-area map) --- */
+@keyframes globe-sway {
+    0%, 100% {
+        transform: rotateY(-5deg);
+    }
+
+    50% {
+        transform: rotateY(5deg);
+    }
+}
+
+.animate-globe-sway {
+    animation: globe-sway 10s ease-in-out infinite;
+}

@@ -9,10 +9,10 @@ const SERVED = new Set(['nj', 'ny', 'ct', 'pa', 'md']);
 // Overview shows the full contiguous US; each focus step tightens onto
 // that region. Sizes/positions are tuned by eye, not surveyed distances.
 const focusSteps = [
-    { key: 'overview', label: null, rotate: -3, scale: 1, viewBox: [9, -175, 930, 930], active: [] },
-    { key: 'tristate', label: 'Tri-State Area', rotate: -18, scale: 1.08, viewBox: [688, 53, 245, 245], active: ['nj', 'ny', 'ct'] },
-    { key: 'pa', label: 'Pennsylvania', rotate: -10, scale: 1.08, viewBox: [634, 94, 245, 245], active: ['pa'] },
-    { key: 'md', label: 'Maryland', rotate: -14, scale: 1.08, viewBox: [721, 145, 210, 210], active: ['md'] },
+    { key: 'overview', label: null, rotate: -2, scale: 1, viewBox: [9, -175, 930, 930], active: [] },
+    { key: 'tristate', label: 'Tri-State Area', rotate: -9, scale: 1.08, viewBox: [688, 53, 245, 245], active: ['nj', 'ny', 'ct'] },
+    { key: 'pa', label: 'Pennsylvania', rotate: -6, scale: 1.08, viewBox: [634, 94, 245, 245], active: ['pa'] },
+    { key: 'md', label: 'Maryland', rotate: -7, scale: 1.08, viewBox: [721, 145, 210, 210], active: ['md'] },
 ];
 
 const legend = [
@@ -91,12 +91,12 @@ export default function LocationSection() {
                 <Reveal delay={150} className="relative w-full max-w-md mx-auto">
                     <div
                         className="relative aspect-square rounded-full overflow-hidden shadow-[0_35px_70px_-20px_rgba(30,0,51,0.45)] bg-white"
-                        style={{ perspective: '700px' }}
+                        style={{ perspective: '1400px' }}
                     >
-                        {/* Slow continuous idle sway so the sphere always feels like it's turning, not just tilting between steps */}
-                        <div className="absolute inset-0 animate-globe-sway" style={{ transformStyle: 'preserve-3d' }}>
+                        {/* Oversized relative to the circle so the plane still fully covers it after the
+                            rotateY foreshortens its edges — otherwise the clip reveals a sliver of background. */}
                         <div
-                            className="absolute inset-0 transition-transform duration-[1400ms] ease-in-out"
+                            className="absolute -inset-[12%] transition-transform duration-[1400ms] ease-in-out"
                             style={{ transform: `rotateY(${step.rotate}deg) scale(${step.scale})` }}
                         >
                             <svg viewBox={viewBox.join(' ')} className="w-full h-full">
@@ -130,21 +130,20 @@ export default function LocationSection() {
                                 <circle cx={HQ.x} cy={HQ.y} r="4" fill="white" />
                             </svg>
                         </div>
-                        </div>
 
-                        {/* Sphere shading: fixed "light source" highlight/shadow plus edge-to-edge limb
-                            darkening, so the surface reads as curved no matter how the map underneath is rotated */}
+                        {/* Sphere shading: fixed "light source" highlight/shadow plus a light edge
+                            vignette, so the surface reads as gently curved without going too dark */}
                         <div
                             className="absolute inset-0 pointer-events-none"
                             style={{
                                 background: [
-                                    'radial-gradient(circle at 30% 26%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 30%)',
-                                    'radial-gradient(circle at 72% 80%, rgba(18,0,26,0.5) 0%, rgba(18,0,26,0) 55%)',
-                                    'radial-gradient(circle, transparent 46%, rgba(18,0,26,0.6) 100%)',
+                                    'radial-gradient(circle at 30% 26%, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 30%)',
+                                    'radial-gradient(circle at 72% 80%, rgba(18,0,26,0.3) 0%, rgba(18,0,26,0) 55%)',
+                                    'radial-gradient(circle, transparent 55%, rgba(18,0,26,0.3) 100%)',
                                 ].join(', '),
                             }}
                         />
-                        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-brand-900/20 pointer-events-none" />
+                        <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-brand-900/15 pointer-events-none" />
                     </div>
 
                     {/* Focused region label */}

@@ -4,18 +4,18 @@ import { FaInstagram, FaLinkedin } from "react-icons/fa";
 
 export default function Footer() {
     return (
-        <footer className="bg-brand-950 text-white pt-16 pb-8 px-6 md:px-16 w-full">
-            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-12">
+        <footer className="w-full bg-brand-950 px-5 pb-5 pt-9 text-white sm:px-8 md:px-12 md:pt-14">
+            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-7 md:grid-cols-[1.5fr_0.75fr_1fr_1.25fr] md:gap-x-5 lg:gap-x-10">
 
                 {/* Logo + Description */}
-                <div className="space-y-4 md:col-span-2">
-                    <div className="w-36 mb-2">
+                <div className="col-span-2 border-b border-white/15 pb-5 md:col-span-1 md:border-0 md:pb-0">
+                    <Link to="/" className="no-underline-hover mb-3 block w-20 md:w-24">
                         <img
                             src={logo}
-                            alt="Ciskos Logo"
+                            alt="Ciskos home"
                             className="w-full h-auto object-contain"
                         />
-                    </div>
+                    </Link>
 
                     {/* Description – neat narrow column */}
                     <p className="text-sm text-white/70 leading-relaxed max-w-xs">
@@ -25,22 +25,24 @@ export default function Footer() {
                     </p>
 
                     {/* Social Icons */}
-                    <div className="flex items-center space-x-4 pt-3">
+                    <div className="flex items-center gap-2">
                         <a
+                            aria-label="Ciskos on Instagram"
                             href="https://www.instagram.com/ciskostotalinstall/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="no-underline-hover w-9 h-9 rounded-full bg-white/10 flex items-center justify-center 
+                            className="no-underline-hover size-11 rounded-full border border-white/20 flex items-center justify-center
                                        transition-all hover:bg-white hover:text-brand-500"
                         >
                             <FaInstagram className="text-lg" />
                         </a>
 
                         <a
+                            aria-label="Ciskos on LinkedIn"
                             href="https://www.linkedin.com/company/ciskos-total-install"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="no-underline-hover w-9 h-9 rounded-full bg-white/10 flex items-center justify-center 
+                            className="no-underline-hover size-11 rounded-full border border-white/20 flex items-center justify-center
                                        transition-all hover:bg-white hover:text-brand-500"
                         >
                             <FaLinkedin className="text-lg" />
@@ -49,9 +51,9 @@ export default function Footer() {
                 </div>
 
                 {/* Quick Links */}
-                <div className="space-y-4">
-                    <h3 className="text-lg font-semibold">Quick Links</h3>
-                    <ul className="space-y-3 text-white/70 text-sm">
+                <div className="min-w-0">
+                    <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-100">Quick Links</h3>
+                    <ul className="space-y-2 text-sm text-white/75">
                         <li><Link to="/" className="hover:text-white">Home</Link></li>
                         <li><Link to="/services" className="hover:text-white">Services</Link></li>
                         <li><Link to="/projects" className="hover:text-white">Projects</Link></li>
@@ -61,9 +63,9 @@ export default function Footer() {
                 </div>
 
                 {/* Areas We Serve */}
-                <div className="space-y-4">
-                    <h3 className="text-lg font-semibold">Areas We Serve</h3>
-                    <ul className="space-y-3 text-white/70 text-sm">
+                <div className="min-w-0">
+                    <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-100">Areas We Serve</h3>
+                    <ul className="space-y-2 text-sm text-white/75">
                         <li>New Jersey</li>
                         <li>New York</li>
                         <li>Pennsylvania</li>
@@ -73,17 +75,15 @@ export default function Footer() {
                 </div>
 
                 {/* Contact */}
-                <div className="space-y-4">
-                    <h3 className="text-lg font-semibold">Get In Touch</h3>
-                    <ul className="space-y-3 text-white/70 text-sm">
+                <div className="col-span-2 min-w-0 border-t border-white/15 pt-5 md:col-span-1 md:border-0 md:pt-0">
+                    <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-brand-100">Get In Touch</h3>
+                    <ul className="space-y-2 text-sm text-white/75">
                         <li>
-                            Email:{" "}
-                            <a href="mailto:admin@ciskos.com" className="hover:text-white">
+                            <a href="mailto:admin@ciskos.com" className="break-words hover:text-white">
                                 admin@ciskos.com
                             </a>
                         </li>
                         <li>
-                            Phone:{" "}
                             <a href="tel:9088347418" className="hover:text-white">
                                 (908) 834-7418
                             </a>
@@ -94,7 +94,7 @@ export default function Footer() {
             </div>
 
             {/* Bottom Bar */}
-            <div className="border-t border-white/10 mt-10 pt-6 text-center text-xs text-white/60">
+            <div className="mx-auto mt-7 max-w-7xl border-t border-white/15 pt-4 text-xs text-white/65 md:mt-10">
                 © {new Date().getFullYear()} Ciskos Office Furniture Installation. All rights reserved.
             </div>
         </footer>

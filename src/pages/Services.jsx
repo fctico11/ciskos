@@ -1,8 +1,11 @@
-import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { FaTruckMoving } from 'react-icons/fa';
 import Cta from '../components/Cta';
+import '../components/ProjectsPreview.css';
 import Reveal from '../components/Reveal';
+import glassOffices from '../assets/projects/clariant/privateofficesview.webp';
 import coolshot from '../assets/projects/tma/coolshot.webp';
 
 // --- Data ---
@@ -51,8 +54,28 @@ const logisticsServices = [
 ];
 
 export default function ServicesPage() {
+  const routeRef = useRef(null);
+  const { hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const target = document.getElementById(hash.slice(1));
+    if (target) {
+      const smooth = hash === '#core-services' && window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      target.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant' });
+    }
+    else window.scrollTo(0, 0);
+  }, [hash]);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const route = routeRef.current;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.95) return;
+      route.dataset.driving = 'true';
+      observer.disconnect();
+    }, { threshold: 0.95, rootMargin: '0px 0px -12% 0px' });
+    observer.observe(route);
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -66,37 +89,37 @@ export default function ServicesPage() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
-        {/* --- Hero Section --- */}
-        {/* Reduced top padding based on user feedback */}
-        <section className="w-full bg-brand-900 text-white pt-[100px] pb-[40px] px-6 relative overflow-hidden min-h-[280px]">
-          {/* Abstract Background Shape */}
-
-          <div className="max-w-4xl mx-auto text-center relative z-10">
-            <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">
-              Our Services
-            </h1>
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light animate-slide-up delay-200">
-              Comprehensive solutions for the modern workspace. <br className="hidden md:block" />
-              Executed with precision, care, and a commitment to excellence.
+        <section className="relative isolate flex min-h-[25rem] items-end bg-[#2b2133] px-5 pb-10 pt-28 md:min-h-[max(35rem,min(84svh,52rem))] md:items-center md:px-12 md:pb-28">
+          <img src={coolshot} alt="Conference room at Ted Moudis Associates" fetchPriority="high" width="1536" height="1024" className="absolute inset-0 -z-20 h-full w-full object-cover md:object-[center_62%]" />
+          <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(24,15,31,0.76),transparent_82%),linear-gradient(180deg,rgba(24,15,31,0.56),transparent_24%,transparent_45%,rgba(24,15,31,0.74))]" />
+          <div className="mx-auto w-full max-w-5xl text-left">
+            <h1 className="mb-4 text-5xl font-medium leading-none tracking-tight md:text-[clamp(4rem,6vw,6.5rem)]">Installation <span className="font-serif font-normal italic text-brand-100">Services</span></h1>
+            <p className="mb-0 max-w-lg text-base text-white md:text-xl">
+              Commercial furniture and architectural wall installation, office relocation, and logistics.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <Link to="#core-services" className="no-underline-hover inline-flex min-h-11 items-center gap-3 border-b border-white/60 text-sm font-semibold text-white hover:border-white">Explore services <span aria-hidden="true">↓</span></Link>
+              <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline">Request a quote <span aria-hidden="true">↗</span></Link>
+            </div>
           </div>
         </section>
 
         {/* --- Section 1: Core Services (Custom Layout) --- */}
-        <section className="w-full py-24 px-6">
+        <section id="core-services" className="w-full scroll-mt-16 bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-20">
           <div className="max-w-7xl mx-auto">
-            <div className="flex flex-col md:flex-row gap-12 md:gap-24">
+            <div className="flex flex-col md:flex-row gap-8 md:gap-16">
 
               {/* Left Column: Image (Desktop) / Bottom (Mobile) */}
               {/* On mobile, this comes LAST (order-3). On desktop, it's FIRST (default/order-1) */}
               <div className="w-full md:w-1/2 order-3 md:order-1">
                 {/* Removed FadeInSection to ensure visibility */}
-                <div className="sticky top-32">
-                  <div className="aspect-[3/4] md:aspect-auto md:h-[600px] bg-gray-100 rounded-2xl shadow-xl relative overflow-hidden group">
+                <div className="installation-print relative p-2 md:sticky md:top-24">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-brand-50 md:aspect-[4/5]">
                     <img
-                      src={coolshot}
-                      alt="Office Environment"
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                      src={glassOffices}
+                      alt="Glass-front private offices at Clariant"
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                   </div>
@@ -104,16 +127,15 @@ export default function ServicesPage() {
               </div>
 
               {/* Right Column: Text Blocks */}
-              <div className="w-full md:w-1/2 flex flex-col gap-20 order-1 md:order-2">
+              <div className="w-full md:w-1/2 flex flex-col gap-8 md:gap-12 order-1 md:order-2">
 
                 {/* Block 1: Furniture Installation */}
-                <Reveal>
-                  <div className="space-y-6">
-                    <div className="w-16 h-1 bg-brand-500 rounded-full mb-6" />
-                    <h2 className="text-4xl md:text-5xl font-light text-black tracking-tight">
+                <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
+                  <div className="space-y-4 border-t border-[#cfc0d3] pt-5">
+                    <h2 className="text-3xl md:text-5xl font-medium text-brand-950 tracking-tight">
                       Furniture Installation
                     </h2>
-                    <p className="text-lg text-gray-600 leading-relaxed">
+                    <p className="text-base text-gray-700 leading-relaxed">
                       Precision installation for all workspace elements. From ancillary furniture and workstations to complex panel systems and lockers, we ensure every piece is placed to perfection. Our team is trained to handle products from all major manufacturers with care and efficiency.
                     </p>
                     <Link
@@ -125,14 +147,13 @@ export default function ServicesPage() {
                   </div>
                 </Reveal>
 
-                {/* Block 2: Architectural Glass/Walls */}
-                <Reveal delay={200}>
-                  <div className="space-y-6">
-                    <div className="w-16 h-1 bg-brand-500 rounded-full mb-6" />
-                    <h2 className="text-4xl md:text-5xl font-light text-black tracking-tight">
-                      Architectural Glass/Walls
+                {/* Block 2: Architectural Glass &amp; Walls */}
+                <Reveal delay={200} className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
+                  <div className="space-y-4 border-t border-[#cfc0d3] pt-5">
+                    <h2 className="text-3xl md:text-5xl font-medium text-brand-950 tracking-tight">
+                      Architectural Glass &amp; Walls
                     </h2>
-                    <p className="text-lg text-gray-600 leading-relaxed">
+                    <p className="text-base text-gray-700 leading-relaxed">
                       Transform your workspace with premium glass fronts and wall systems. We specialize in installing sophisticated architectural glass solutions including DIRTT, Falk, and Tecno systems—creating modern, transparent environments that enhance collaboration while maintaining acoustic privacy.
                     </p>
                     <Link
@@ -150,24 +171,20 @@ export default function ServicesPage() {
         </section>
 
         {/* --- Section 2: Specialized Solutions (Grid) --- */}
-        <section className="w-full py-20 px-6 bg-gray-50">
+        <section className="w-full bg-[#f4eff5] px-5 py-11 md:px-12 md:py-20">
           <div className="max-w-7xl mx-auto">
-            <Reveal>
-              <div className="text-center mb-16">
+            <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
+              <div className="mb-7 md:mb-10">
                 <h2 className="text-3xl md:text-4xl text-black font-light mb-4">Specialized Solutions</h2>
                 <p className="text-gray-500 max-w-2xl mx-auto">Tailored services to meet the unique demands of your facility.</p>
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-px border border-[#d8cbdc] bg-[#d8cbdc]">
               {specializedServices.map((service, idx) => {
-                const cardClassName = `group bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 hover:border-brand-500/20 h-full flex flex-col ${service.to ? 'no-underline-hover after:hidden' : ''}`;
+                const cardClassName = `group flex h-full flex-col bg-[#fbfaf7] p-5 md:p-8 ${service.to ? 'no-underline-hover hover:bg-white focus-visible:outline focus-visible:outline-brand-800' : ''}`;
                 const cardContent = (
                   <>
-                    <div className="w-12 h-12 bg-yellow-100 rounded-xl mb-6 flex items-center justify-center text-yellow-600">
-                      {/* Icon Placeholder */}
-                      <span className="text-xl">★</span>
-                    </div>
                     <h3 className="text-2xl font-semibold mb-4 text-black group-hover:text-brand-500 transition-colors">
                       {service.title}
                     </h3>
@@ -183,7 +200,7 @@ export default function ServicesPage() {
                 );
 
                 return (
-                  <Reveal key={service.title} delay={idx * 100}>
+                  <Reveal key={service.title} delay={idx * 100} className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
                     {service.to ? (
                       <Link to={service.to} className={cardClassName}>
                         {cardContent}
@@ -199,13 +216,13 @@ export default function ServicesPage() {
         </section>
 
         {/* --- Section 3: Logistics & Support (Dark) --- */}
-        <section className="w-full py-24 px-6 bg-brand-900 text-white relative overflow-hidden">
+        <section id="logistics" className="relative w-full scroll-mt-16 overflow-hidden bg-[#2b2133] px-5 py-11 text-white md:px-12 md:py-20">
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
 
           <div className="max-w-7xl mx-auto relative z-10">
-            <Reveal>
-              <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6 text-center md:text-left">
+            <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
+              <div className="flex flex-col md:flex-row justify-between items-end mb-7 gap-6 md:mb-10 text-center md:text-left">
                 <div className="w-full md:w-auto">
                   <h2 className="text-3xl md:text-5xl font-light mb-2">Logistics & Support</h2>
                   <p className="text-white/60 text-lg">The backbone of a successful project.</p>
@@ -214,10 +231,18 @@ export default function ServicesPage() {
               </div>
             </Reveal>
 
+            <div ref={routeRef} aria-hidden="true" className="logistics-route relative mb-7 h-14 text-brand-100 md:mb-9">
+              <div className="absolute inset-x-0 bottom-2 border-b border-dashed border-brand-100/40" />
+              <div className="absolute inset-x-1 bottom-1 flex justify-between">
+                <span className="size-2 rounded-full bg-[#c8a5dc]" />
+                <span className="size-2 rounded-full bg-[#c8a5dc]" />
+              </div>
+              <FaTruckMoving className="logistics-truck absolute bottom-2 size-9 md:size-11" />
+            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {logisticsServices.map((service, idx) => (
-                <Reveal key={idx} delay={idx * 100}>
-                  <div className="bg-white/5 backdrop-blur-sm p-6 rounded-xl border border-white/10 hover:bg-white/10 transition-colors duration-300 h-full">
+                <Reveal key={idx} delay={idx * 100} className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
+                  <div className="h-full border-t border-brand-100/30 py-4">
                     <h3 className="text-xl font-semibold mb-3 text-white">
                       {service.title}
                     </h3>
@@ -231,7 +256,7 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <Cta />
+        <Cta variant="home" />
       </div>
     </>
   );

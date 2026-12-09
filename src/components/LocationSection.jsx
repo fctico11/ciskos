@@ -80,20 +80,20 @@ export default function LocationSection() {
     const viewBox = useTweenedViewBox(step.viewBox);
 
     return (
-        <section className="w-full bg-brand-50 py-16 md:py-24 px-6 md:px-16 text-black overflow-hidden">
-            <div className="max-w-5xl mx-auto">
+        <section id="service-areas" aria-labelledby="service-areas-title" className="w-full scroll-mt-16 overflow-hidden bg-[#f4eff5] px-6 py-12 text-black md:px-12 md:py-12">
+            <div className="mx-auto max-w-7xl md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] md:grid-rows-[1fr_auto_auto_1fr] md:gap-x-10">
 
                 {/* Title */}
-                <Reveal className="text-center mb-12">
-                    <h2 className="relative text-black text-4xl md:text-5xl font-light tracking-tight">
-                        Areas We Serve
+                <Reveal className="mb-12 text-center md:col-start-1 md:row-start-2 md:mb-2 md:text-left">
+                    <h2 id="service-areas-title" className="relative text-4xl font-medium tracking-tight text-brand-950 md:mb-0 md:text-5xl">
+                        Areas <span className="font-serif font-normal italic text-[#543865]">We Serve</span>
                     </h2>
                 </Reveal>
 
                 {/* Globe */}
-                <Reveal delay={150} className="relative w-full max-w-md mx-auto">
+                <Reveal delay={150} className="relative mx-auto w-full max-w-md md:col-start-2 md:row-span-4 md:row-start-1 md:max-w-[18rem] lg:max-w-[20rem]">
                     <div
-                        className="relative aspect-square rounded-full overflow-hidden shadow-[0_35px_70px_-20px_rgba(30,0,51,0.45)] bg-white"
+                        className="relative aspect-square rounded-full overflow-hidden ring-1 ring-[#ad93b8] ring-offset-4 ring-offset-[#f4eff5] shadow-[0_20px_45px_-20px_rgba(61,31,74,0.45)] bg-white"
                         style={{ perspective: '1400px' }}
                     >
                         {/* Oversized relative to the circle so the plane still fully covers it after the
@@ -161,13 +161,13 @@ export default function LocationSection() {
                 </Reveal>
 
                 {/* Nationwide caption */}
-                <Reveal delay={800} className="flex items-center justify-center gap-2 -mt-1 text-gray-600 text-sm">
+                <Reveal delay={800} className="-mt-1 flex items-center justify-center gap-2 text-sm text-gray-600 md:col-start-1 md:row-start-3 md:mt-0 md:justify-start md:text-base">
                     <FaFlagUsa className="text-brand-500/70" />
-                    <span>...and nationwide, available on request.</span>
+                    <span>Nationwide service available on request.</span>
                 </Reveal>
 
                 {/* Legend */}
-                <div className="flex flex-wrap justify-center gap-3 md:gap-4 mt-10">
+                <div className="mt-10 flex flex-wrap justify-center gap-3 md:col-start-1 md:row-start-4 md:mt-5 md:content-start md:justify-start md:gap-2">
                     {legend.map((region, i) => {
                         const RegionIcon = region.icon;
                         const active = stepIndex === region.step;
@@ -175,12 +175,13 @@ export default function LocationSection() {
                             <Reveal
                                 key={region.title}
                                 as="button"
-                                delay={900 + i * 100}
+                                delay={220 + i * 90}
+                                aria-pressed={active}
                                 onClick={() => setStepIndex(region.step)}
-                                className={`group flex items-center gap-2.5 px-4 py-2.5 rounded-full border transition-all duration-300 hover:shadow-md ${
+                                className={`group flex items-center gap-2.5 px-4 py-2.5 rounded-full border hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 motion-safe:hover:-translate-y-0.5 motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none ${
                                     active
                                         ? 'bg-brand-900 border-brand-900 text-white'
-                                        : 'bg-white border-gray-200 hover:border-brand-500/40 text-gray-800'
+                                        : 'bg-white border-[#d5c4da] hover:border-[#94769e] text-gray-800'
                                 }`}
                             >
                                 <RegionIcon className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-brand-400' : 'text-brand-500/80'}`} />

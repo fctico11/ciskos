@@ -40,85 +40,51 @@ export default function Testimonials() {
     };
 
     return (
-        <section className="w-full bg-white py-14 px-6 md:px-16 text-black">
-            <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-10">
-                {/* Left: Title + Description */}
-                <div className="md:w-5/12">
-                    <h2 className="text-3xl md:text-4xl font-light tracking-tight text-black text-center md:text-left">
-                        Client Testimonials
+        <section id="client-testimonials" aria-labelledby="client-perspectives" className="scroll-mt-16 bg-[#2b2133] px-5 py-10 text-brand-50 sm:px-6 md:px-12 md:py-20">
+            <div className="mx-auto max-w-5xl">
+                <div className="mb-5 flex items-center justify-between gap-3 border-b border-[#bea4cc]/30 pb-2 md:mb-9">
+                    <h2 id="client-perspectives" className="mb-0 text-xs font-semibold uppercase tracking-[0.16em] text-brand-100">
+                        In our clients’ words
                     </h2>
-                    <p className="text-gray-600 text-sm md:text-base leading-relaxed mt-5 text-center md:text-left">
-                        Here is how past clients feel about our services: from
-                        dealers to direct end-users. We focus on clear
-                        communication, clean installations, and staying aligned
-                        with your schedule, specs, and standards at every step
-                        of the project.
-                    </p>
+                    <div className="flex shrink-0 items-center">
+                        {testimonials.map((entry, index) => (
+                            <button
+                                key={entry.name}
+                                type="button"
+                                onClick={() => setActiveIndex(index)}
+                                className="group grid h-11 w-9 place-items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-100 sm:w-11"
+                                aria-label={`Go to testimonial ${index + 1}`}
+                                aria-current={index === activeIndex ? 'true' : undefined}
+                            >
+                                <span aria-hidden="true" className={`h-0.5 w-6 origin-left motion-safe:transition-transform ${index === activeIndex ? 'bg-[#e1c6f3] scale-x-100' : 'bg-white/35 scale-x-75 group-hover:scale-x-100'}`} />
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
-                {/* Right: Slider */}
-                <div className="md:w-7/12">
-                    <div className="relative bg-brand-50 border border-brand-500/15 rounded-2xl p-6 md:p-8 shadow-sm overflow-hidden">
-                        <div className="flex flex-col justify-between min-h-[220px] md:min-h-[210px]">
-                            {/* Quote */}
-                            <p className="text-gray-800 text-sm md:text-base leading-relaxed mb-6 transition-all duration-300 ease-out">
-                                “{testimonials[activeIndex].quote}”
-                            </p>
+                <div className="home-quote-scroll grid" aria-live="polite">
+                    {testimonials.map((entry, index) => (
+                        <figure key={entry.name} aria-hidden={index !== activeIndex} className={`col-start-1 row-start-1 flex flex-col justify-between ${index !== activeIndex ? 'invisible' : 'motion-safe:animate-[testimonial-settle_420ms_ease-out]'}`}>
+                            <blockquote>
+                                <p className="mb-0 max-w-[43ch] font-serif text-[clamp(1.5rem,3.2vw,3rem)] font-normal leading-[1.2] tracking-[-0.025em] text-white">
+                                    <span className="text-[#e1c6f3]">“</span>{entry.quote}<span className="text-[#e1c6f3]">”</span>
+                                </p>
+                            </blockquote>
+                            <figcaption className="mt-7 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm md:mt-10">
+                                <span className="font-semibold text-white">{entry.name}</span>
+                                <span className="text-brand-100/80">{entry.role} · {entry.company}</span>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
 
-                            {/* Name / Role + Controls */}
-                            <div>
-                                <div className="flex flex-col gap-0.5">
-                                    <span className="text-sm md:text-base font-medium text-brand-900">
-                                        {testimonials[activeIndex].name}
-                                    </span>
-                                    <span className="text-xs md:text-sm text-gray-600">
-                                        {testimonials[activeIndex].role} ·{" "}
-                                        {testimonials[activeIndex].company}
-                                    </span>
-                                </div>
-
-                                {/* Controls */}
-                                <div className="mt-6 flex items-center justify-between">
-                                    {/* Arrows */}
-                                    <div className="flex items-center gap-2">
-                                        <button
-                                            type="button"
-                                            onClick={handlePrev}
-                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-brand-500 hover:text-brand-500 transition-colors"
-                                            aria-label="Previous testimonial"
-                                        >
-                                            ←
-                                        </button>
-                                        <button
-                                            type="button"
-                                            onClick={handleNext}
-                                            className="w-8 h-8 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-700 text-sm hover:border-brand-500 hover:text-brand-500 transition-colors"
-                                            aria-label="Next testimonial"
-                                        >
-                                            →
-                                        </button>
-                                    </div>
-
-                                    {/* Dots */}
-                                    <div className="flex items-center gap-2">
-                                        {testimonials.map((_, i) => (
-                                            <button
-                                                key={i}
-                                                type="button"
-                                                onClick={() => setActiveIndex(i)}
-                                                className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                                                    i === activeIndex
-                                                        ? "bg-brand-500 w-5"
-                                                        : "bg-gray-300"
-                                                }`}
-                                                aria-label={`Go to testimonial ${i + 1}`}
-                                            />
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <div className="mt-5 flex items-center justify-end gap-2 border-t border-white/15 pt-3">
+                    <button type="button" onClick={handlePrev} aria-label="Previous testimonial" className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-xl text-brand-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-100">
+                        ←
+                    </button>
+                    <button type="button" onClick={handleNext} aria-label="Next testimonial" className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-xl text-brand-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-100">
+                        →
+                    </button>
                 </div>
             </div>
         </section>

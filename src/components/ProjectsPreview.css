@@ -1,0 +1,89 @@
+.selected-installation::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: #cfc5cf;
+    transform-origin: left;
+}
+
+.installation-print::before,
+.installation-print::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: solid #8b7292;
+    pointer-events: none;
+}
+
+.installation-print::before {
+    inset: 0 auto auto 0;
+    border-width: 1px 0 0 1px;
+}
+
+.installation-print::after {
+    inset: auto 0 0 auto;
+    border-width: 0 1px 1px 0;
+}
+
+.installation-link span {
+    display: inline-block;
+}
+
+@media (min-width: 768px) {
+    .selected-installation:nth-child(even)::before {
+        transform-origin: right;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .selected-installation[data-seen]::before {
+        animation: installation-rule 800ms ease-out;
+    }
+
+    .selected-installation[data-seen] .installation-image,
+    .selected-installation[data-seen] .installation-facts > div {
+        animation: installation-settle 650ms ease-out backwards;
+    }
+
+    .selected-installation[data-seen] .installation-facts > div:nth-child(2) {
+        animation-delay: 100ms;
+    }
+
+    .installation-image img {
+        transition: transform 650ms cubic-bezier(.2, .65, .3, 1);
+    }
+
+    .installation-link span {
+        transition: transform 200ms ease-out;
+    }
+
+    .installation-print:focus-visible img {
+        transform: scale(1.025);
+    }
+
+    .installation-link:focus-visible span {
+        transform: translateX(3px);
+    }
+
+    @media (hover: hover) {
+        .installation-print:hover img {
+            transform: scale(1.025);
+        }
+
+        .installation-link:hover span {
+            transform: translateX(3px);
+        }
+    }
+}
+
+@keyframes installation-rule {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes installation-settle {
+    from { transform: translateY(6px); opacity: .8; }
+    to { transform: translateY(0); opacity: 1; }
+}

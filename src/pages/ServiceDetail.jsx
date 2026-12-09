@@ -66,6 +66,8 @@ export default function ServiceDetail() {
       heroImage: service.relatedProjectImages?.[p.slug] || p.heroImage,
     }));
 
+  const featuredProject = relatedProjects.find((project) => project.slug === 'ted-moudis');
+
   return (
     <>
       <Helmet>
@@ -75,35 +77,36 @@ export default function ServiceDetail() {
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
         {/* --- Hero --- */}
-        <section className="w-full bg-brand-900 text-white pt-[100px] pb-16 px-6 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:24px_24px]" />
-          <div className="absolute top-[-30%] right-[-10%] w-[500px] h-[500px] bg-brand-500 rounded-full mix-blend-screen filter blur-[120px] opacity-25 animate-float pointer-events-none" />
-
-          <div className="max-w-4xl mx-auto text-center relative z-10">
-            <Link
-              to="/services"
-              className="no-underline-hover after:hidden inline-block text-white/60 hover:text-white text-sm mb-6 transition-colors animate-fade-in"
-            >
-              ← All Services
-            </Link>
-            <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">{service.name}</h1>
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light animate-slide-up delay-200">
-              {service.tagline}
-            </p>
+        <section className="relative isolate bg-[#2b2133] px-5 pb-8 pt-24 text-white md:px-12 md:pb-12 md:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-7 md:grid-cols-2 md:gap-14">
+              <div>
+                <Link to="/services" className="no-underline-hover mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-100 hover:underline">← All Services</Link>
+                <h1 className="mb-5 max-w-[14ch] text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-tight">{service.name}</h1>
+                <p className="mb-5 max-w-lg text-base text-white/85 md:text-lg">{service.tagline}</p>
+                <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 bg-brand-100 px-4 text-sm font-semibold text-brand-950 hover:bg-white">Request a quote <span aria-hidden="true">↗</span></Link>
+              </div>
+              {featuredProject && (
+                <figure>
+                  <img src={featuredProject.heroImage} alt="Furnished meeting room at Ted Moudis Associates" width="1500" height="1000" className="aspect-[3/2] w-full object-cover" />
+                  <figcaption className="pt-2 font-mono text-xs text-brand-100">Ted Moudis Associates · Chrysler Building, NYC</figcaption>
+                </figure>
+              )}
+            </div>
 
             {/* Highlights strip */}
             {service.highlights && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 animate-slide-up delay-400">
+              <div className="grid grid-cols-2 md:grid-cols-4 mt-8 gap-x-4 gap-y-5 border-t border-white/25 pt-5 md:mt-10">
                 {service.highlights.map((h) => {
                   const Icon = ICONS[h.icon];
                   return (
                     <div
                       key={h.label}
-                      className="flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm"
+                      className="flex flex-col items-start gap-1.5"
                     >
-                      {Icon && <Icon className="w-6 h-6 text-brand-400" />}
+                      {Icon && <Icon className="mb-1 size-6 text-brand-100" />}
                       <span className="font-semibold text-white text-sm md:text-base">{h.label}</span>
-                      <span className="text-white/50 text-xs">{h.sub}</span>
+                      <span className="text-white/75 text-xs">{h.sub}</span>
                     </div>
                   );
                 })}
@@ -113,7 +116,7 @@ export default function ServiceDetail() {
         </section>
 
         {/* --- Intro --- */}
-        <section className="w-full py-20 px-6">
+        <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-3xl mx-auto space-y-6">
             {service.intro.map((paragraph) => (
               <Reveal key={paragraph.slice(0, 24)}>
@@ -124,9 +127,9 @@ export default function ServiceDetail() {
         </section>
 
         {/* --- What We Install --- */}
-        <section className="w-full py-20 px-6 bg-gray-50">
+        <section className="w-full bg-[#f4eff5] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-5xl mx-auto">
-            <Reveal className="text-center mb-12">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light text-black">What We Install</h2>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -136,8 +139,7 @@ export default function ServiceDetail() {
                   <Reveal
                     key={item.label}
                     delay={idx * 60}
-                    className="group flex items-center gap-4 p-5 rounded-xl bg-white border border-gray-100 shadow-sm
-                               transition-all duration-300 hover:shadow-lg hover:border-brand-500/30 hover:-translate-y-0.5"
+                    className="group flex items-center gap-4 border-t border-[#cdbbd2] py-4 motion-reduce:!translate-y-0 motion-reduce:!opacity-100"
                   >
                     <span className="shrink-0 w-11 h-11 rounded-full bg-brand-50 flex items-center justify-center transition-colors group-hover:bg-brand-500">
                       {Icon && <Icon className="w-5 h-5 text-brand-500 transition-colors group-hover:text-white" />}
@@ -151,9 +153,9 @@ export default function ServiceDetail() {
         </section>
 
         {/* --- Process --- */}
-        <section className="w-full py-20 px-6">
+        <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-5xl mx-auto">
-            <Reveal className="text-center mb-16">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light text-black">Our Process</h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
@@ -161,7 +163,7 @@ export default function ServiceDetail() {
                 const Icon = ICONS[step.icon];
                 return (
                   <Reveal key={step.title} delay={idx * 100} className="flex gap-5">
-                    <div className="shrink-0 w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-[0_0_0_6px_theme(colors.brand.50)]">
+                    <div className="shrink-0 w-12 h-12 rounded-full border border-[#cdbbd2] bg-[#f4eff5] text-[#543865] flex items-center justify-center">
                       {Icon && <Icon className="w-5 h-5" />}
                     </div>
                     <div>
@@ -177,10 +179,10 @@ export default function ServiceDetail() {
         </section>
 
         {/* --- Manufacturers --- */}
-        <section className="w-full py-20 px-6 bg-brand-900 text-white relative overflow-hidden">
+        <section className="w-full px-5 py-11 md:px-12 md:py-16 bg-[#2b2133] text-white relative overflow-hidden">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]" />
           <div className="max-w-5xl mx-auto relative z-10">
-            <Reveal className="text-center mb-12">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light">Manufacturers & Systems</h2>
               <p className="text-white/60 mt-3">
                 Our certified installers work with products from leading manufacturers, including:
@@ -191,7 +193,7 @@ export default function ServiceDetail() {
                 <Reveal
                   key={brand.name}
                   delay={idx * 40}
-                  className="group flex items-center justify-center h-24 p-3 rounded-xl bg-white/5 border border-white/10
+                  className="group flex items-center justify-center h-24 p-3 bg-white/5 border border-white/15
                              transition-all duration-300 hover:bg-white/10 hover:scale-105 hover:shadow-[0_0_24px_rgba(94,58,255,0.35)]"
                 >
                   {brand.logo ? (
@@ -213,9 +215,9 @@ export default function ServiceDetail() {
 
         {/* --- Related Projects --- */}
         {relatedProjects.length > 0 && (
-          <section className="w-full py-20 px-6">
+          <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
             <div className="max-w-5xl mx-auto">
-              <Reveal className="text-center mb-12">
+              <Reveal className="mb-7 md:mb-10">
                 <h2 className="text-3xl md:text-4xl font-light text-black">See It In Action</h2>
               </Reveal>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
@@ -223,7 +225,7 @@ export default function ServiceDetail() {
                   <Reveal key={project.slug} delay={idx * 100}>
                     <Link
                       to={`/projects#${project.slug}`}
-                      className="no-underline-hover after:hidden group block rounded-xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-xl transition-shadow duration-300"
+                      className="no-underline-hover after:hidden group block overflow-hidden border border-[#d2c9d3]"
                     >
                       <div className="h-56 overflow-hidden relative">
                         <img
@@ -254,7 +256,7 @@ export default function ServiceDetail() {
           <p className="text-lg text-gray-700">{service.serviceAreas.join(' · ')}</p>
         </section>
 
-        <Cta />
+        <Cta variant="home" />
       </div>
     </>
   );

@@ -1,0 +1,83 @@
+@media (max-width: 767.98px) {
+    /* Each fact carries a full repeat of the ruler so the marquee joins cleanly. */
+    .home-stat::after {
+        content: '';
+        position: absolute;
+        inset: auto 0 0;
+        height: 11px;
+        background:
+            linear-gradient(#684772, #684772) left bottom / 1px 100% no-repeat,
+            repeating-linear-gradient(90deg, #896497 0 1px, transparent 1px 25%) left bottom / 100% 7px no-repeat,
+            repeating-linear-gradient(90deg, #a584af 0 1px, transparent 1px 5%) left bottom / 100% 4px no-repeat;
+    }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+    .home-stats::after {
+        content: '';
+        position: absolute;
+        bottom: -1px;
+        left: 50%;
+        width: 12px;
+        height: 10px;
+        transform: translateX(-50%);
+        clip-path: polygon(50% 0, 100% 100%, 0 100%);
+        background: #573269;
+        pointer-events: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .home-stats {
+        padding-top: 1.25rem;
+    }
+
+    /* One continuous scale. The longer marks align with the four facts. */
+    .home-stats-track::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 12px;
+        border-bottom: 1px solid #ad94b8;
+        background:
+            repeating-linear-gradient(90deg, #ac93b7 0 1px, transparent 1px 48px) left bottom / 100% 8px no-repeat,
+            repeating-linear-gradient(90deg, #897590 0 1px, transparent 1px 8px) left bottom / 100% 4px no-repeat;
+    }
+
+    .home-stat::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 18px;
+        width: 2px;
+        background: #ebd1fe;
+    }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .home-stats-track::before {
+        animation: credibility-scale 1.3s cubic-bezier(.25, .6, .3, 1) both paused;
+    }
+
+    .home-stat::before,
+    .home-stat dt,
+    .home-stat dd {
+        animation: credibility-reading 700ms ease-out var(--stat-delay) both paused;
+    }
+
+    .home-stats[data-entered='true'] :is(.home-stats-track, .home-stat)::before,
+    .home-stats[data-entered='true'] :is(dt, dd) {
+        animation-play-state: running;
+    }
+}
+
+@keyframes credibility-scale {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+}
+
+@keyframes credibility-reading {
+    from { opacity: 0; transform: translateY(0.45rem); }
+    to { opacity: 1; transform: translateY(0); }
+}

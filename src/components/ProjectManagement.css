@@ -1,0 +1,76 @@
+.management-frame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    aspect-ratio: 1500 / 830;
+    background-color: #302a45;
+    container-type: inline-size;
+}
+
+/* Only the window onto the drawing narrows. Both images stay registered. */
+.management-study {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 0;
+    overflow: hidden;
+}
+
+.management-study canvas {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100cqw;
+    max-width: none;
+    height: 100%;
+    background-color: #302a45;
+    background-image: linear-gradient(#b4a9d214 1px, transparent 1px),
+        linear-gradient(90deg, #b4a9d214 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+.management-frame[data-view='study'] .management-study,
+.management-frame[data-view='preview'] .management-study {
+    width: 100%;
+}
+
+.management-view {
+    color: #563e67;
+    border: 1px solid #bdb4c4;
+}
+
+.management-view + .management-view {
+    margin-left: -1px;
+}
+
+.management-view:hover {
+    background: #e5dfeb;
+}
+
+.management-view[aria-pressed='true'] {
+    background: #382742;
+    border-color: #382742;
+    color: white;
+}
+
+.management-view:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid #624581;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .management-study {
+        transition: width 850ms cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .management-frame[data-view='installed'] .management-study {
+        transition-duration: 1.4s;
+    }
+
+    .management-frame[data-view='reveal'] .management-study {
+        transition-duration: 1.95s;
+        transition-delay: 550ms;
+        transition-timing-function: cubic-bezier(.35, 0, .25, 1);
+    }
+}

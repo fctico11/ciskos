@@ -1,32 +1,37 @@
 
 import { Link } from "react-router-dom";
 
-export default function Cta() {
+export default function Cta({ variant = 'default' }) {
+    const isHome = variant === 'home';
+
     return (
-        <section className="w-full bg-white py-12 md:py-24 px-6 md:px-16 text-black overflow-hidden">
-            <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-center gap-12 md:gap-16">
+        <section className={`w-full overflow-hidden text-black ${isHome
+            ? 'border-t border-brand-900/15 bg-gradient-to-br from-[#fbfaf8] via-[#f6f3f0] to-brand-100/55 px-5 pb-14 pt-11 sm:px-6 md:px-12 md:py-20'
+            : 'bg-white px-6 py-12 md:px-16 md:py-24'
+        }`}>
+            <div className={`mx-auto flex max-w-5xl flex-col items-center justify-center md:flex-row md:gap-16 ${isHome ? 'gap-7' : 'gap-12'}`}>
 
                 {/* Left Side: Text */}
-                <div className="w-full md:flex-1 text-center md:text-left space-y-8">
-                    <h2 className="text-5xl md:text-7xl font-light text-black tracking-tighter leading-[1.1]">
+                <div className={`w-full text-center md:flex-1 md:text-left ${isHome ? 'home-contact-copy space-y-4 md:space-y-7' : 'space-y-8'}`}>
+                    <h2 className={`font-light leading-[1.1] tracking-tighter text-black md:text-7xl ${isHome ? 'text-[clamp(2.25rem,10vw,3.25rem)]' : 'text-5xl'}`}>
                         <span className="inline-block animate-slide-up" style={{ animationDelay: '0ms' }}>Ready to</span> <br className="hidden md:block" />
                         <span className="inline-block text-brand-500 font-normal animate-slide-up" style={{ animationDelay: '100ms' }}>transform</span>{' '}
                         <span className="inline-block animate-slide-up" style={{ animationDelay: '200ms' }}>
                             your space?
                         </span>
                     </h2>
-                    <p className="text-gray-500 text-lg md:text-xl max-w-xl mx-auto md:mx-0 leading-relaxed font-light animate-fade-in delay-400">
+                    <p className={`mx-auto max-w-xl animate-fade-in font-light leading-relaxed delay-400 md:mx-0 md:text-xl ${isHome ? 'mb-0 text-base text-gray-600' : 'text-lg text-gray-500'}`}>
                         From complex installations to seamless relocations, we bring precision and care to every square foot of your office.
                     </p>
                 </div>
 
                 {/* Right Side: Big Circular Button */}
-                <div className="w-full md:w-auto flex justify-center">
+                <div className={`flex w-full justify-center md:w-auto ${isHome ? 'home-contact-button' : ''}`}>
                     <Link
                         to="/contact"
-                        className="no-underline-hover group relative w-48 h-48 md:w-64 md:h-64 bg-brand-500 rounded-full flex flex-col items-center justify-center text-white transition-all duration-500 hover:scale-105 hover:rotate-3 shadow-2xl hover:shadow-[0_20px_50px_rgba(54,31,148,0.3)] z-10"
+                        className={`no-underline-hover group relative z-10 flex flex-col items-center justify-center rounded-full bg-brand-500 text-white shadow-2xl transition-all duration-500 hover:rotate-3 hover:scale-105 hover:shadow-[0_20px_50px_rgba(54,31,148,0.3)] md:h-64 md:w-64 ${isHome ? 'h-36 w-36 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-600 sm:h-44 sm:w-44' : 'h-48 w-48'}`}
                     >
-                        <span className="text-xl md:text-2xl font-medium tracking-wide mb-2">Get in Touch</span>
+                        <span className={`mb-2 font-medium tracking-wide md:text-2xl ${isHome ? 'text-base sm:text-xl' : 'text-xl'}`}>Get in Touch</span>
 
                         {/* Arrow Icon */}
                         <svg

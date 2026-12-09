@@ -1,109 +1,70 @@
-import heroBg from "../assets/CiskoHeader.webp";
-import logo from "../assets/whiteLogoCropped.webp";
+import { useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { Link, useLocation } from 'react-router-dom';
+import heroBg from '../assets/CiskoHeader.webp';
+import logo from '../assets/whiteLogoCropped.webp';
 import ServicesSection from '../components/ServicesSection';
 import LocationSection from '../components/LocationSection';
 import LogoCarousel from '../components/LogoCarousel';
 import ProjectsPreview from '../components/ProjectsPreview';
+import CredibilityStrip from '../components/CredibilityStrip';
+import ProjectManagement from '../components/ProjectManagement';
 import Testimonials from '../components/Testimonials';
 import Cta from '../components/Cta';
-import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
 
-const splitText = (text) =>
-    text.split("").map((char, i) => (
-        <span
-            key={i}
-            className="inline-block opacity-0 animate-letter-fade"
-            style={{ animationDelay: `${i * 40}ms` }}
-        >
-            {char === " " ? "\u00A0" : char}
-        </span>
-    ));
+const lightButton = 'no-underline-hover inline-flex min-h-12 items-center justify-center gap-2 bg-white px-3 py-3 text-sm font-semibold text-brand-950 hover:bg-brand-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:gap-4 sm:px-5';
 
 export default function Home() {
+    const { hash } = useLocation();
+    useEffect(() => {
+        if (hash) document.getElementById(hash.slice(1))?.scrollIntoView({ block: 'start' });
+    }, [hash]);
+
     return (
         <>
             <Helmet>
                 <title>Ciskos | Office Furniture Experts</title>
-                <meta
-                    name="description"
-                    content="Ciskos specializes in professional office furniture installation, relocation, and glass systems across the Tri-State and beyond."
-                />
+                <meta name="description" content="Ciskos specializes in professional office furniture installation, relocation, and glass systems across the Tri-State and beyond." />
                 <meta property="og:title" content="Ciskos | Office Furniture Experts" />
                 <meta property="og:description" content="We provide end-to-end installation and logistics for modern office systems in NJ, NY, PA and more." />
                 <meta property="og:type" content="website" />
             </Helmet>
 
-            {/* Hero Section */}
-            <section
-                className="relative w-screen h-[100svh] md:h-screen bg-cover bg-center flex flex-col items-center justify-center md:justify-start pt-0 md:pt-32 text-center overflow-hidden"
-                style={{ backgroundImage: `url(${heroBg})` }}
-            >
-                {/* Overlay — even wash on mobile so centered content stays legible top-to-bottom, original top wash on desktop */}
-                <div className="absolute inset-0 bg-black/50 md:hidden z-0" />
-                <div className="hidden md:block absolute inset-0 bg-black/40 z-0" />
-
-                {/* Content */}
-                <div className="relative z-10 w-full flex flex-col items-center text-center space-y-3 md:space-y-4 px-6
-                                md:bg-gradient-to-b md:from-black/30 md:via-black/20 md:to-transparent
-                                md:rounded-xl md:p-6">
-
-                    {/* Logo */}
-                    <div className="w-28 md:w-48 aspect-[1/1] relative animate-fade-zoom-slow">
-                        <img
-                            src={logo}
-                            alt="Ciskos Logo"
-                            className="absolute inset-0 w-full h-full object-contain drop-shadow-lg"
-                        />
-                    </div>
-
-                    {/* Desktop Headline */}
-                    <h1 className="hidden md:block text-[3.8rem] font-light tracking-tight text-white drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
-                        {splitText("Office Furniture Experts - We Do It All")}
-                    </h1>
-
-                    {/* Mobile Headline */}
-                    <div className="block md:hidden w-full text-center space-y-2">
-                        <h1 className="text-[2rem] xs:text-[2.15rem] font-normal tracking-[-0.5px] text-white leading-[1.05] drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
-                            {splitText("Office Furniture Experts")}
+            <section className="relative isolate grid min-h-[min(37rem,70svh)] bg-brand-950 px-5 sm:px-6 md:flex md:min-h-[min(48rem,90svh)] md:items-end md:px-12 md:pb-20 md:pt-28">
+                <img src={heroBg} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(165deg,rgba(15,9,20,0.18),rgba(15,9,20,0.43)_38%,rgba(15,9,20,0.53)_68%,rgba(15,9,20,0.14))] md:bg-[linear-gradient(180deg,rgba(15,9,20,0.82),transparent_32%,rgba(15,9,20,0.85)),linear-gradient(90deg,rgba(15,9,20,0.72),transparent)]" />
+                <div className="home-hero-content mx-auto w-full max-w-7xl">
+                    <img src={logo} alt="Ciskos" className="mb-5 hidden w-24 md:block" />
+                    <div className="home-hero-copy">
+                        <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-white md:text-xs md:tracking-[0.18em] md:text-white/90">Commercial furniture installation</p>
+                        <h1 className="mb-5 text-[clamp(2.625rem,12vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.055em] text-white md:mb-6 md:text-[clamp(4rem,7.5vw,7.5rem)]">
+                            Full-floor office<br />installations.
                         </h1>
-                        <h2 className="text-[1.7rem] font-normal tracking-tight text-white leading-tight drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)]">
-                            {splitText("We Do It All")}
-                        </h2>
+                        <p className="mb-0 max-w-[38ch] text-pretty text-base text-white md:mb-7 md:max-w-lg md:text-wrap md:text-xl md:text-white/90">
+                            We coordinate furniture, architectural walls and site logistics for dealers and workplace project teams.
+                        </p>
                     </div>
-
-                    {/* Subheading */}
-                    <p className="text-lg md:text-2xl text-white/90 font-light drop-shadow-[0_4px_6px_rgba(0,0,0,0.85)] mt-2 animate-fade-slow">
-                        Turning your visions into reality
-                    </p>
-
-                    {/* Get a Quote Button */}
-                    <Link
-                        to="/contact"
-                        className="no-underline-hover purple-hover-glow mt-4 inline-block px-6 py-3 rounded-full border border-white text-white font-light tracking-wide
-                                backdrop-blur-md bg-white/10 transition-all duration-500 ease-out shadow-md animate-fade-slow delay-1000"
-                    >
-                        Get a Quote
-                    </Link>
+                    <div className="row-start-3 mx-auto mt-[clamp(1rem,4svh,2.5rem)] grid w-full max-w-[22rem] grid-cols-2 self-start justify-center gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:gap-3 md:mx-0 md:mt-0 md:justify-start">
+                        <a href="#featured-projects" className={lightButton}>View our work <span aria-hidden="true">↓</span></a>
+                        <Link to="/contact" className="no-underline-hover inline-flex min-h-12 items-center justify-center border border-white/70 bg-black/20 px-3 py-3 text-sm font-semibold text-white hover:bg-white hover:text-brand-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5">
+                            Request a quote
+                        </Link>
+                    </div>
                 </div>
             </section>
 
-            {/* Services Section */}
+            <CredibilityStrip />
+
+            <ProjectsPreview />
             <ServicesSection />
-            {/* Logos */}
             <LogoCarousel />
 
-            {/* Projects Preview Section */}
-            <ProjectsPreview />
+            <ProjectManagement />
 
-            {/* Spacer */}
-            {/* Locations Section */}
             <LocationSection />
-            {/* Testimonials Section */}
             <Testimonials />
-            {/* Call to Action Section */}
-            <Cta />
 
+            <Cta variant="home" />
         </>
     );
 }

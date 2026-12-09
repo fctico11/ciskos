@@ -1,98 +1,85 @@
-import { Link, useNavigate } from 'react-router-dom';
-import Reveal from './Reveal';
+import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
+import './ProjectsPreview.css';
+
+const projectHighlights = {
+    clariant: {
+        scope: 'Lab and office buildout with 955+ linear feet of DIRTT walls, 305 feet of millwork, switch glass and integrated AV.',
+        facts: [['Lab & office area', '14,600 sq ft'], ['Build duration', '5 weeks']],
+    },
+    'ted-moudis': {
+        scope: 'A full-floor workplace in the Chrysler Building. Our crews installed Innovant benching, custom booth seating and conference furniture for the architecture firm.',
+        facts: [['Full-floor area', '23,000 RSF'], ['Completed', 'Sept 2024']],
+    },
+};
 
 export default function ProjectsPreview() {
-    const navigate = useNavigate();
+    const caseList = useRef(null);
+
+    useEffect(() => {
+        if (!('IntersectionObserver' in window)) return;
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.dataset.seen = 'true';
+                    observer.unobserve(entry.target);
+                }
+            }
+        }, { threshold: 0.12 });
+        for (const article of caseList.current.children) observer.observe(article);
+        return () => observer.disconnect();
+    }, []);
 
     return (
-        <section className="w-full bg-white py-16 px-6 md:px-16 text-black">
-            <div className="max-w-6xl mx-auto">
-
-                {/* Title & Subtitle */}
-                <Reveal className="text-center mb-12">
-                    <h2 className="text-black text-4xl md:text-5xl font-light tracking-tight">Finished Projects</h2>
-                    <p className="text-gray-600 mt-3 text-base md:text-lg">
-                        See a few of the projects we've helped bring to life — from complete floors to unique custom installs.
-                    </p>
-                </Reveal>
-
-                {/* Projects Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-12">
-                    {projects.map((project, index) => (
-                        <Reveal
-                            as="div"
-                            key={project.slug}
-                            delay={index * 150}
-                            onClick={() => navigate(`/projects#${project.slug}`)}
-                            className="group cursor-pointer relative rounded-xl overflow-hidden shadow-md border border-brand-500/20
-                                hover:shadow-brand-400/40 hover:shadow-lg hover:-translate-y-1"
-                        >
-                            {/* IMAGE WRAPPER (to hold overlay) */}
-                            <div className="relative w-full h-64 md:h-80 overflow-hidden">
-                                <img
-                                    src={project.heroImage}
-                                    alt={`${project.title} — ${project.location}`}
-                                    className="w-full h-full object-cover object-center transform group-hover:scale-105 group-hover:rotate-1 transition-transform duration-500 ease-out"
-                                />
-
-                                <div
-                                    className="
-                                        absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100
-                                        flex items-center justify-center text-white text-sm text-center px-4
-                                        transition-opacity duration-300 ease-out
-                                    "
-                                >
-                                    Read more about this project and other projects
-                                </div>
-                            </div>
-
-                            {/* TEXT BLOCK */}
-                            <div className="p-5 bg-brand-50 rounded-b-xl border-t border-gray-200 pb-14">
-                                <h3 className="text-lg md:text-xl font-semibold text-brand-900 mb-1">
-                                    {project.title} <span className="text-gray-500 font-normal text-base">— {project.location}</span>
-                                </h3>
-                                <p className="text-sm text-gray-700">{project.summary}</p>
-
-                                {project.virtualTourUrl && (
-                                    <a
-                                        href={project.virtualTourUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="
-                                            no-underline-hover after:hidden
-                                            absolute bottom-4 left-1/2 -translate-x-1/2
-                                            px-4 py-1.5 text-sm font-medium text-white rounded-full
-                                            bg-brand-500 shadow-md
-                                            hover:shadow-[0_0_16px_theme(colors.brand.400)]
-                                            hover:bg-brand-500
-                                            transition-all duration-300
-                                        "
-                                        style={{ textDecoration: 'none' }}
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        Take Virtual Tour
-                                    </a>
-                                )}
-                            </div>
-                        </Reveal>
-                    ))}
-                </div>
-
-                {/* Footer Button */}
-                <Reveal className="flex justify-center">
-                    <Link
-                        to="/projects"
-                        className="relative overflow-hidden px-8 py-3 rounded-full border border-black text-black font-light tracking-wide no-underline
-                            transition-all duration-300 backdrop-blur-md bg-black/5 hover:scale-105 hover:shadow-[0_0_20px_rgba(0,0,0,0.2)]
-                            before:absolute before:inset-0 before:bg-gradient-to-r before:from-black/10 before:to-transparent before:opacity-0
-                            hover:before:opacity-100 before:transition-opacity before:duration-500"
-                        style={{ textDecoration: 'none' }}
-                    >
-                        See More Projects →
+        <section id="featured-projects" aria-labelledby="selected-installations" className="scroll-mt-16 bg-[#fbfaf7] px-5 py-11 sm:px-6 md:px-12 md:py-20">
+            <div className="mx-auto max-w-7xl">
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
+                    <h2 id="selected-installations" className="mb-0 text-4xl font-medium tracking-tight text-brand-950 md:text-6xl">Selected <span className="font-serif font-normal italic text-[#543865]">Installations</span></h2>
+                    <Link to="/projects" className="installation-link no-underline-hover border-b border-brand-900/35 pb-1 text-sm font-semibold text-brand-900 hover:border-brand-900">
+                        All projects <span aria-hidden="true">↗</span>
                     </Link>
-                </Reveal>
-
+                </div>
+                <div ref={caseList} className="space-y-10 md:space-y-14">
+                    {projects.map((project) => {
+                        const preview = projectHighlights[project.slug];
+                        const destination = `/projects#${project.slug}`;
+                        return (
+                            <article key={project.slug} className="selected-installation group relative grid items-center gap-5 pt-5 md:grid-cols-12 md:gap-8 md:pt-8 lg:gap-12">
+                                <Link to={destination} aria-label={`View the ${project.title} installation`} className="installation-print no-underline-hover relative block p-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-800 md:col-span-7 md:p-2 md:group-even:order-2">
+                                    <span className="installation-image block aspect-[3/2] overflow-hidden bg-brand-50">
+                                        <img src={project.heroImage} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                                    </span>
+                                </Link>
+                                <div className="md:col-span-5">
+                                    <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#65536b]">{project.location}</p>
+                                    <h3 className="mb-3 text-[clamp(2rem,4vw,3.75rem)] font-medium leading-[1.03] tracking-[-0.045em] text-brand-950">{project.title}</h3>
+                                    <p className="mb-5 max-w-lg text-base leading-relaxed text-neutral-700">{preview?.scope ?? project.summary}</p>
+                                    {preview && (
+                                        <dl className="installation-facts mb-5 grid grid-cols-2 gap-x-3 border-y border-[#d2c9d3] py-4">
+                                            {preview.facts.map(([label, value]) => (
+                                                <div key={label} className="flex flex-col">
+                                                    <dt className="order-last mt-1 text-xs text-neutral-600">{label}</dt>
+                                                    <dd className="text-[clamp(1.25rem,2.3vw,2rem)] font-medium leading-tight tracking-tight text-[#49344f] tabular-nums">{value}</dd>
+                                                </div>
+                                            ))}
+                                        </dl>
+                                    )}
+                                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                                        <Link to={destination} aria-label={`Read the ${project.title} case study`} className="installation-link no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-900 hover:underline">
+                                            View case study <span aria-hidden="true">→</span>
+                                        </Link>
+                                        {project.virtualTourUrl && (
+                                            <a href={project.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="installation-link no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm text-neutral-700 hover:underline">
+                                                Virtual tour <span aria-hidden="true">↗</span>
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </article>
+                        );
+                    })}
+                </div>
             </div>
         </section>
     );

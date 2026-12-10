@@ -68,41 +68,40 @@ export default function ServiceArchitecturalGlass() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
-        {/* --- Hero --- */}
-        <section className="w-full bg-brand-900 text-white pt-[100px] pb-16 px-6 relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.08] pointer-events-none"
-            style={{
-              backgroundImage:
-                'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)',
-              backgroundSize: '48px 48px',
-            }}
-          />
+        <section className="bg-[#2b2133] px-5 pb-8 pt-24 text-white md:px-12 md:pb-12 md:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-7 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-12">
+              <div>
+                <Link to="/services" className="no-underline-hover mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-100 hover:underline">
+                  <Arrow direction="left" /> All Services
+                </Link>
+                <h1 className="mb-5 text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-tight">
+                  Architectural <span className="block font-serif font-normal italic text-brand-100">Glass &amp; Walls</span>
+                </h1>
+                <p className="mb-5 max-w-md text-base text-white/85 md:text-lg">
+                  Glass fronts and modular walls that bring daylight into the workplace while preserving privacy where it matters.
+                </p>
+                <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 border border-brand-100/55 px-4 text-sm font-semibold hover:bg-brand-100 hover:text-brand-950">
+                  Request a quote <Arrow direction="up-right" />
+                </Link>
+              </div>
+              <figure>
+                <div className="installation-print relative p-2">
+                  <img src={outsidelabview} alt="Glass partitions separating the Clariant laboratory from the corridor" fetchPriority="high" className="aspect-[3/2] w-full object-cover" />
+                </div>
+                <figcaption className="px-2 pt-2 font-mono text-xs text-brand-100">Clariant · New Providence, NJ</figcaption>
+              </figure>
+            </div>
 
-          <div className="max-w-4xl mx-auto text-center relative z-10">
-            <Link
-              to="/services"
-              className="no-underline-hover after:hidden inline-block text-white/60 hover:text-white text-sm mb-6 transition-colors animate-fade-in"
-            >
-              <Arrow direction="left" /> All Services
-            </Link>
-            <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">
-              Architectural Glass &amp; Walls
-            </h1>
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light animate-slide-up delay-200">
-              Transparent, modern workspaces that open up a floor without giving up privacy — installed across New
-              Jersey, New York, and the Tri-State Area.
-            </p>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 animate-slide-up delay-400">
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/25 pt-5 md:mt-10 md:grid-cols-4">
               {highlights.map((h) => (
                 <div
                   key={h.label}
-                  className="flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md"
+                  className="flex flex-col items-start gap-1.5"
                 >
-                  <h.icon className="w-6 h-6 text-brand-400" />
+                  <h.icon className="mb-1 size-6 text-brand-100" />
                   <span className="font-semibold text-white text-sm md:text-base">{h.label}</span>
-                  <span className="text-white/50 text-xs">{h.sub}</span>
+                  <span className="text-white/75 text-xs">{h.sub}</span>
                 </div>
               ))}
             </div>
@@ -110,7 +109,7 @@ export default function ServiceArchitecturalGlass() {
         </section>
 
         {/* --- Intro --- */}
-        <section className="w-full py-20 px-6">
+        <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-3xl mx-auto space-y-6">
             <Reveal>
               <p className="text-lg text-gray-600 leading-relaxed">
@@ -129,21 +128,20 @@ export default function ServiceArchitecturalGlass() {
         </section>
 
         {/* --- Where It Works --- */}
-        <section className="w-full py-20 px-6 bg-gray-50">
+        <section className="w-full bg-[#f4eff5] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-5xl mx-auto">
-            <Reveal className="text-center mb-12">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light text-black">Where It Works</h2>
             </Reveal>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-px border border-[#d5c4da] bg-[#d5c4da] md:grid-cols-3">
               {applications.map((item, idx) => (
                 <Reveal
                   key={item.label}
                   delay={idx * 60}
-                  className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-white border border-gray-100 shadow-sm
-                             transition-all duration-300 hover:shadow-lg hover:border-brand-500/30 hover:-translate-y-0.5"
+                  className="group flex flex-col items-start gap-3 bg-[#fbfaf7] p-4 sm:p-6"
                 >
-                  <span className="w-11 h-11 rounded-full bg-brand-50 flex items-center justify-center transition-colors group-hover:bg-brand-500">
-                    <item.icon className="w-5 h-5 text-brand-500 transition-colors group-hover:text-white" />
+                  <span className="w-11 h-11 rounded-full bg-brand-50 flex items-center justify-center transition-colors group-hover:bg-[#543865]">
+                    <item.icon className="w-5 h-5 text-[#543865] transition-colors group-hover:text-white" />
                   </span>
                   <span className="text-gray-800 font-medium">{item.label}</span>
                 </Reveal>
@@ -153,7 +151,7 @@ export default function ServiceArchitecturalGlass() {
         </section>
 
         {/* --- Systems --- */}
-        <section className="w-full py-20 px-6 bg-brand-900 text-white relative overflow-hidden">
+        <section className="w-full bg-[#2b2133] px-5 py-11 md:px-12 md:py-16 text-white relative overflow-hidden">
           <div
             className="absolute inset-0 opacity-[0.06] pointer-events-none"
             style={{
@@ -163,7 +161,7 @@ export default function ServiceArchitecturalGlass() {
             }}
           />
           <div className="max-w-5xl mx-auto relative z-10">
-            <Reveal className="text-center mb-12">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light">Systems We Work With</h2>
             </Reveal>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -171,10 +169,10 @@ export default function ServiceArchitecturalGlass() {
                 <Reveal
                   key={system.name}
                   delay={idx * 60}
-                  className="p-6 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md transition-all duration-300 hover:bg-white/10"
+                  className="border-t border-brand-100/30 py-4"
                 >
                   <h3 className="text-2xl font-light mb-2">{system.name}</h3>
-                  <p className="text-white/60 text-sm leading-relaxed">{system.description}</p>
+                  <p className="text-white/75 text-sm leading-relaxed">{system.description}</p>
                 </Reveal>
               ))}
             </div>
@@ -182,17 +180,17 @@ export default function ServiceArchitecturalGlass() {
         </section>
 
         {/* --- Our Approach (timeline) --- */}
-        <section className="w-full py-20 px-6">
+        <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-3xl mx-auto">
-            <Reveal className="text-center mb-16">
+            <Reveal className="mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light text-black">Our Approach</h2>
             </Reveal>
             <div className="relative">
-              <div className="absolute left-6 top-2 bottom-2 w-px bg-gray-200" aria-hidden="true" />
+              <div className="absolute left-6 top-2 bottom-2 w-px bg-[#cdbbd2]" aria-hidden="true" />
               <div className="space-y-12">
                 {approach.map((step, idx) => (
                   <Reveal key={step.title} delay={idx * 100} className="relative flex gap-6">
-                    <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-white border-2 border-brand-500 text-brand-500 flex items-center justify-center">
+                    <div className="relative z-10 shrink-0 w-12 h-12 border border-[#cdbbd2] bg-[#f4eff5] text-[#543865] flex items-center justify-center">
                       <step.icon className="w-5 h-5" />
                     </div>
                     <div className="pt-1.5">
@@ -208,15 +206,15 @@ export default function ServiceArchitecturalGlass() {
 
         {/* --- Featured Project --- */}
         {clariant && (
-          <section className="w-full py-20 px-6 bg-gray-50">
+          <section className="w-full bg-[#f4eff5] px-5 py-11 md:px-12 md:py-16">
             <div className="max-w-5xl mx-auto">
-              <Reveal className="text-center mb-12">
+              <Reveal className="mb-7 md:mb-10">
                 <p className="text-xs font-bold text-brand-500 uppercase tracking-widest mb-2">Featured Project</p>
                 <h2 className="text-3xl md:text-4xl font-light text-black">A Full DIRTT Buildout</h2>
               </Reveal>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-                <Reveal className="rounded-xl overflow-hidden shadow-lg">
-                  <img src={labview} alt="Clariant DIRTT glass wall lab view" className="w-full h-72 object-cover" />
+                <Reveal className="installation-print relative p-2">
+                  <img src={labview} alt="Clariant DIRTT glass wall lab view" loading="lazy" className="aspect-[3/2] w-full object-cover" />
                 </Reveal>
                 <Reveal delay={150}>
                   <h3 className="text-2xl font-semibold text-black mb-1">Clariant</h3>
@@ -237,9 +235,6 @@ export default function ServiceArchitecturalGlass() {
                   </Link>
                 </Reveal>
               </div>
-              <Reveal delay={250} className="mt-6 rounded-xl overflow-hidden shadow-lg">
-                <img src={outsidelabview} alt="Clariant glass wall exterior view" className="w-full h-56 object-cover" />
-              </Reveal>
             </div>
           </section>
         )}
@@ -250,7 +245,7 @@ export default function ServiceArchitecturalGlass() {
           <p className="text-lg text-gray-700">New Jersey · New York · Pennsylvania · Maryland</p>
         </section>
 
-        <Cta />
+        <Cta variant="home" />
       </div>
     </>
   );

@@ -472,3 +472,19 @@
     from { left: 0; }
     to { left: calc(100% - 3rem); }
 }
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .relocation-route {
+            animation: relocation-route-draw linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 75%;
+            transform-origin: top;
+        }
+    }
+}
+
+@keyframes relocation-route-draw {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+}

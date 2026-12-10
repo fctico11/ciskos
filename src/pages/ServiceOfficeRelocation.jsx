@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Arrow from '../components/Arrow';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -18,6 +19,7 @@ import {
 } from 'react-icons/fa6';
 import Cta from '../components/Cta';
 import Reveal from '../components/Reveal';
+import workspace from '../assets/projects/misc/ws3.webp';
 
 const highlights = [
   { icon: FaBolt, label: 'Zero Downtime', sub: 'Planned around your business' },
@@ -64,6 +66,10 @@ const timeline = [
 ];
 
 export default function ServiceOfficeRelocation() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
   return (
     <>
       <Helmet>
@@ -75,36 +81,36 @@ export default function ServiceOfficeRelocation() {
       </Helmet>
 
       <div className="min-h-screen bg-white text-black overflow-x-hidden">
-        {/* --- Hero --- */}
-        <section className="w-full bg-brand-900 text-white pt-[100px] pb-16 px-6 relative overflow-hidden">
-          <div className="absolute top-[-25%] left-[-10%] w-[450px] h-[450px] bg-brand-500 rounded-full mix-blend-screen filter blur-[120px] opacity-20 animate-float pointer-events-none" />
-          <div
-            className="absolute bottom-[-25%] right-[-10%] w-[400px] h-[400px] bg-brand-400 rounded-full mix-blend-screen filter blur-[110px] opacity-15 animate-float pointer-events-none"
-            style={{ animationDelay: '-3s' }}
-          />
-
-          <div className="max-w-4xl mx-auto text-center relative z-10">
-            <Link
-              to="/services"
-              className="no-underline-hover after:hidden inline-block text-white/60 hover:text-white text-sm mb-6 transition-colors animate-fade-in"
-            >
-              <Arrow direction="left" /> All Services
-            </Link>
-            <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">Office Relocation</h1>
-            <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light animate-slide-up delay-200">
-              Moving your office shouldn't mean pausing your business. We handle every detail — planning, packing,
-              transport, and setup — across New Jersey, New York, and the Tri-State Area.
-            </p>
-
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 animate-slide-up delay-400">
+        <section className="bg-[#2b2133] px-5 pb-8 pt-24 text-white md:px-12 md:pb-12 md:pt-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="grid items-center gap-7 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12">
+              <div>
+                <Link to="/services" className="no-underline-hover mb-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-100 hover:underline">
+                  <Arrow direction="left" /> All Services
+                </Link>
+                <h1 className="mb-5 text-[clamp(2.75rem,6.5vw,6rem)] font-medium leading-none tracking-tight">
+                  Office <span className="font-serif font-normal italic text-brand-100">Relocation</span>
+                </h1>
+                <p className="mb-5 max-w-md text-base text-white/85 md:text-lg">
+                  One team coordinates your move, from packing and transport to furniture reassembly and the final walkthrough.
+                </p>
+                <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 border border-brand-100/55 px-4 text-sm font-semibold hover:bg-brand-100 hover:text-brand-950">
+                  Request a quote <Arrow direction="up-right" />
+                </Link>
+              </div>
+              <div className="installation-print relative p-2">
+                <img src={workspace} alt="Office workstations arranged in rows" fetchPriority="high" className="aspect-[3/2] w-full object-cover" />
+              </div>
+            </div>
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/25 pt-5 md:mt-10 md:grid-cols-4">
               {highlights.map((h) => (
                 <div
                   key={h.label}
-                  className="flex flex-col items-center gap-2 p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-sm"
+                  className="flex flex-col items-start gap-1.5"
                 >
-                  <h.icon className="w-6 h-6 text-brand-400" />
+                  <h.icon className="mb-1 size-6 text-brand-100" />
                   <span className="font-semibold text-white text-sm md:text-base">{h.label}</span>
-                  <span className="text-white/50 text-xs">{h.sub}</span>
+                  <span className="text-white/75 text-xs">{h.sub}</span>
                 </div>
               ))}
             </div>
@@ -112,16 +118,16 @@ export default function ServiceOfficeRelocation() {
         </section>
 
         {/* --- Intro --- */}
-        <section className="w-full py-20 px-6">
+        <section className="w-full bg-[#fbfaf7] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-3xl mx-auto space-y-6">
-            <Reveal>
+            <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
               <p className="text-lg text-gray-600 leading-relaxed">
                 Our relocation experts handle every aspect of the move, from detailed planning and packing to secure
                 transport and efficient setup at your new location. We ensure your technology, furniture, and files
                 are moved safely and organized exactly how you need them.
               </p>
             </Reveal>
-            <Reveal delay={100}>
+            <Reveal delay={100} className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none">
               <p className="text-lg text-gray-600 leading-relaxed">
                 Because we run our own fleet and warehouse rather than subcontracting, one team is accountable for
                 your move from the first walkthrough to the final punch list.
@@ -131,9 +137,9 @@ export default function ServiceOfficeRelocation() {
         </section>
 
         {/* --- What's Included --- */}
-        <section className="w-full py-20 px-6 bg-gray-50">
+        <section className="w-full bg-[#f4eff5] px-5 py-11 md:px-12 md:py-16">
           <div className="max-w-5xl mx-auto">
-            <Reveal className="text-center mb-12">
+            <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light text-black">What's Included</h2>
             </Reveal>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -141,8 +147,7 @@ export default function ServiceOfficeRelocation() {
                 <Reveal
                   key={item.label}
                   delay={idx * 60}
-                  className="group flex items-center gap-4 p-5 rounded-xl bg-white border border-gray-100 shadow-sm
-                             transition-all duration-300 hover:shadow-lg hover:border-brand-500/30 hover:-translate-y-0.5"
+                  className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none group flex items-center gap-4 border-t border-[#cdbbd2] py-4"
                 >
                   <span className="shrink-0 w-11 h-11 rounded-full bg-brand-50 flex items-center justify-center transition-colors group-hover:bg-brand-500">
                     <item.icon className="w-5 h-5 text-brand-500 transition-colors group-hover:text-white" />
@@ -155,21 +160,21 @@ export default function ServiceOfficeRelocation() {
         </section>
 
         {/* --- How It Works (vertical timeline) --- */}
-        <section className="w-full py-20 px-6 bg-brand-900 text-white">
+        <section className="w-full bg-[#2b2133] px-5 py-11 text-white md:px-12 md:py-16">
           <div className="max-w-3xl mx-auto">
-            <Reveal className="text-center mb-16">
+            <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none mb-7 md:mb-10">
               <h2 className="text-3xl md:text-4xl font-light">How It Works</h2>
             </Reveal>
             <div className="relative">
-              <div className="absolute left-6 top-2 bottom-2 w-px bg-white/15" aria-hidden="true" />
+              <div className="relocation-route absolute bottom-6 left-6 top-6 w-px bg-[#bd9acf]" aria-hidden="true" />
               <div className="space-y-12">
                 {timeline.map((step, idx) => (
-                  <Reveal key={step.title} delay={idx * 100} className="relative flex gap-6">
-                    <div className="relative z-10 shrink-0 w-12 h-12 rounded-full bg-brand-500 flex items-center justify-center">
+                  <Reveal key={step.title} delay={idx * 100} className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none relative flex gap-6">
+                    <div className="relative z-10 shrink-0 w-12 h-12 rounded-full border border-[#bd9acf] bg-[#3e304a] flex items-center justify-center">
                       <step.icon className="w-5 h-5 text-white" />
                     </div>
                     <div className="pt-1.5">
-                      <p className="text-xs font-bold text-brand-400 uppercase tracking-widest mb-1">Phase {idx + 1}</p>
+                      <p className="font-mono text-xs font-medium text-brand-100 uppercase tracking-widest mb-1">Phase {idx + 1}</p>
                       <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
                       <p className="text-white/70 leading-relaxed">{step.description}</p>
                     </div>
@@ -181,8 +186,8 @@ export default function ServiceOfficeRelocation() {
         </section>
 
         {/* --- Logistics callout --- */}
-        <section className="w-full py-16 px-6 bg-gray-50">
-          <Reveal className="max-w-3xl mx-auto text-center">
+        <section className="w-full bg-[#f4eff5] px-5 py-10 md:py-14">
+          <Reveal className="motion-reduce:!translate-y-0 motion-reduce:!opacity-100 motion-reduce:!transition-none max-w-3xl mx-auto text-center">
             <FaTruck className="w-8 h-8 text-brand-500 mx-auto mb-4" />
             <p className="text-lg text-gray-700 leading-relaxed">
               Need short- or long-term storage between locations? Our 60,000 sq ft Union County facility offers
@@ -198,7 +203,7 @@ export default function ServiceOfficeRelocation() {
           <p className="text-lg text-gray-700">New Jersey · New York · Pennsylvania · Maryland</p>
         </section>
 
-        <Cta />
+        <Cta variant="home" />
       </div>
     </>
   );

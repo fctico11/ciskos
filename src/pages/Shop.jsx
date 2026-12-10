@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 
@@ -64,7 +65,7 @@ export default function Shop() {
 
                                     {/* Hover Overlay */}
                                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-lg font-medium transition-opacity duration-300">
-                                        See full listing →
+                                        See full listing <Arrow direction="right" />
                                     </div>
                                 </a>
                             ))}

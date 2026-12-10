@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { useState } from 'react';
 
 const testimonials = [
@@ -80,10 +81,10 @@ export default function Testimonials() {
 
                 <div className="mt-5 flex items-center justify-end gap-2 border-t border-white/15 pt-3">
                     <button type="button" onClick={handlePrev} aria-label="Previous testimonial" className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-xl text-brand-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-100">
-                        ←
+                        <Arrow direction="left" />
                     </button>
                     <button type="button" onClick={handleNext} aria-label="Next testimonial" className="grid h-11 w-11 place-items-center rounded-full border border-white/20 text-xl text-brand-100 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-100">
-                        →
+                        <Arrow direction="right" />
                     </button>
                 </div>
             </div>

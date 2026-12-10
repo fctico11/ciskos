@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { projects } from '../data/projects';
@@ -37,7 +38,7 @@ export default function ProjectsPreview() {
                 <div className="mb-8 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-12">
                     <h2 id="selected-installations" className="mb-0 text-4xl font-medium tracking-tight text-brand-950 md:text-6xl">Selected <span className="font-serif font-normal italic text-[#543865]">Installations</span></h2>
                     <Link to="/projects" className="installation-link no-underline-hover border-b border-brand-900/35 pb-1 text-sm font-semibold text-brand-900 hover:border-brand-900">
-                        All projects <span aria-hidden="true">↗</span>
+                        All projects <span aria-hidden="true"><Arrow direction="up-right" /></span>
                     </Link>
                 </div>
                 <div ref={caseList} className="space-y-10 md:space-y-14">
@@ -67,11 +68,11 @@ export default function ProjectsPreview() {
                                     )}
                                     <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
                                         <Link to={destination} aria-label={`Read the ${project.title} case study`} className="installation-link no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-brand-900 hover:underline">
-                                            View case study <span aria-hidden="true">→</span>
+                                            View case study <span aria-hidden="true"><Arrow direction="right" /></span>
                                         </Link>
                                         {project.virtualTourUrl && (
                                             <a href={project.virtualTourUrl} target="_blank" rel="noopener noreferrer" className="installation-link no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm text-neutral-700 hover:underline">
-                                                Virtual tour <span aria-hidden="true">↗</span>
+                                                Virtual tour <span aria-hidden="true"><Arrow direction="up-right" /></span>
                                             </a>
                                         )}
                                     </div>

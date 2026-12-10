@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { useEffect, useRef, useState } from 'react';
 import Reveal from './Reveal';
 
@@ -54,7 +55,7 @@ function Carousel({ images, title }) {
                     className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
                     aria-label="Previous photo"
                 >
-                    ←
+                    <Arrow direction="left" />
                 </button>
                 <button
                     onClick={() => setAutoPlay((v) => !v)}
@@ -68,7 +69,7 @@ function Carousel({ images, title }) {
                     className="w-9 h-9 flex items-center justify-center rounded-full bg-white shadow hover:bg-brand-600 hover:text-white transition-all duration-300"
                     aria-label="Next photo"
                 >
-                    →
+                    <Arrow direction="right" />
                 </button>
             </div>
         </>

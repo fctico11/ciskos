@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -87,7 +88,7 @@ export default function ServiceOfficeRelocation() {
               to="/services"
               className="no-underline-hover after:hidden inline-block text-white/60 hover:text-white text-sm mb-6 transition-colors animate-fade-in"
             >
-              ← All Services
+              <Arrow direction="left" /> All Services
             </Link>
             <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">Office Relocation</h1>
             <p className="text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto font-light animate-slide-up delay-200">

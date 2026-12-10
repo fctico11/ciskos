@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -52,7 +53,7 @@ export default function ServiceDetail() {
       <div className="min-h-screen bg-white text-black flex flex-col items-center justify-center px-6 py-32 text-center">
         <h1 className="text-3xl font-light mb-4">Service not found</h1>
         <Link to="/services" className="text-brand-500 font-medium hover:text-brand-600">
-          Back to Services →
+          Back to Services <Arrow direction="right" />
         </Link>
       </div>
     );
@@ -81,10 +82,10 @@ export default function ServiceDetail() {
           <div className="mx-auto max-w-7xl">
             <div className="grid items-center gap-7 md:grid-cols-2 md:gap-14">
               <div>
-                <Link to="/services" className="no-underline-hover mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-100 hover:underline">← All Services</Link>
+                <Link to="/services" className="no-underline-hover mb-4 inline-flex min-h-11 items-center text-sm font-semibold text-brand-100 hover:underline"><Arrow direction="left" /> All Services</Link>
                 <h1 className="mb-5 max-w-[14ch] text-[clamp(2.5rem,5vw,5rem)] font-medium leading-none tracking-tight">{service.name}</h1>
                 <p className="mb-5 max-w-lg text-base text-white/85 md:text-lg">{service.tagline}</p>
-                <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 bg-brand-100 px-4 text-sm font-semibold text-brand-950 hover:bg-white">Request a quote <span aria-hidden="true">↗</span></Link>
+                <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 bg-brand-100 px-4 text-sm font-semibold text-brand-950 hover:bg-white">Request a quote <span aria-hidden="true"><Arrow direction="up-right" /></span></Link>
               </div>
               {featuredProject && (
                 <figure>
@@ -240,7 +241,7 @@ export default function ServiceDetail() {
                           <h3 className="text-lg font-semibold text-black">{project.title}</h3>
                           <p className="text-sm text-gray-500">{project.location}</p>
                         </div>
-                        <span className="text-brand-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300">→</span>
+                        <span className="text-brand-500 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all duration-300"><Arrow direction="right" /></span>
                       </div>
                     </Link>
                   </Reveal>

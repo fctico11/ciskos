@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
@@ -45,7 +46,7 @@ export default function Home() {
                         </p>
                     </div>
                     <div className="row-start-3 mx-auto mt-[clamp(1rem,4svh,2.5rem)] grid w-full max-w-[22rem] grid-cols-2 self-start justify-center gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:gap-3 md:mx-0 md:mt-0 md:justify-start">
-                        <a href="#featured-projects" className={lightButton}>View our work <span aria-hidden="true">↓</span></a>
+                        <a href="#featured-projects" className={lightButton}>View our work <span aria-hidden="true"><Arrow direction="down" /></span></a>
                         <Link to="/contact" className="no-underline-hover inline-flex min-h-12 items-center justify-center border border-white/70 bg-black/20 px-3 py-3 text-sm font-semibold text-white hover:bg-white hover:text-brand-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-5">
                             Request a quote
                         </Link>

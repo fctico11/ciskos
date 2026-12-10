@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { Link } from 'react-router-dom';
 import Reveal from './Reveal';
 import furniture from '../assets/projects/misc/po4.webp';
@@ -19,7 +20,7 @@ export default function ServicesSection() {
                 <div className="mb-7 flex flex-wrap items-end justify-between gap-4 md:mb-9">
                     <h2 id="installation-services-title" className="mb-0 text-4xl font-medium tracking-tight text-brand-950 md:text-5xl">Installation <span className="font-serif font-normal italic text-[#543865]">Services</span></h2>
                     <Link to="/services" className="installation-link no-underline-hover border-b border-[#94769e] pb-1 text-sm font-semibold text-brand-900 hover:border-brand-900">
-                        All services <span aria-hidden="true">↗</span>
+                        All services <span aria-hidden="true"><Arrow direction="up-right" /></span>
                     </Link>
                 </div>
                 <div className="grid gap-x-10 lg:grid-cols-2">
@@ -34,7 +35,7 @@ export default function ServicesSection() {
                                 <h3 className="mb-1 text-lg font-medium leading-tight tracking-tight text-brand-950 sm:text-2xl">{title}</h3>
                                 <p className="mb-0 text-sm font-normal leading-snug text-neutral-600">{detail}</p>
                             </div>
-                            <span aria-hidden="true" className="grid size-8 place-items-center rounded-full border border-[#c2abc9] text-base text-brand-900 group-hover:bg-brand-900 group-hover:text-white group-focus-visible:bg-brand-900 group-focus-visible:text-white motion-safe:transition-all motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5 sm:size-10">↗</span>
+                            <span aria-hidden="true" className="grid size-8 place-items-center rounded-full border border-[#c2abc9] text-base text-brand-900 group-hover:bg-brand-900 group-hover:text-white group-focus-visible:bg-brand-900 group-focus-visible:text-white motion-safe:transition-all motion-safe:duration-300 motion-safe:group-hover:-translate-y-0.5 sm:size-10"><Arrow direction="up-right" /></span>
                         </Link>
                     ))}
                 </div>

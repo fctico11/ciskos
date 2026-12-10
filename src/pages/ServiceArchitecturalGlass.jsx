@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -83,7 +84,7 @@ export default function ServiceArchitecturalGlass() {
               to="/services"
               className="no-underline-hover after:hidden inline-block text-white/60 hover:text-white text-sm mb-6 transition-colors animate-fade-in"
             >
-              ← All Services
+              <Arrow direction="left" /> All Services
             </Link>
             <h1 className="text-4xl md:text-6xl font-light mb-6 tracking-tight animate-fade-in">
               Architectural Glass &amp; Walls
@@ -232,7 +233,7 @@ export default function ServiceArchitecturalGlass() {
                     to="/projects#clariant"
                     className="no-underline-hover after:hidden text-brand-500 font-medium hover:text-brand-600 transition-colors inline-flex items-center gap-2 group"
                   >
-                    See the full case study <span className="group-hover:translate-x-1 transition-transform">→</span>
+                    See the full case study <span className="group-hover:translate-x-1 transition-transform"><Arrow direction="right" /></span>
                   </Link>
                 </Reveal>
               </div>

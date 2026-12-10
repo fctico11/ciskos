@@ -1,3 +1,4 @@
+import Arrow from './Arrow';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import corridorPhoto from '../assets/projects/clariant/hallway.webp';
@@ -116,7 +117,7 @@ export default function ProjectManagement() {
                         ))}
                     </ol>
                     <Link to="/about" className="no-underline-hover mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#543865] hover:underline">
-                        About Ciskos <span aria-hidden="true">↗</span>
+                        About Ciskos <span aria-hidden="true"><Arrow direction="up-right" /></span>
                     </Link>
                 </div>
             </div>

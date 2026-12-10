@@ -1,3 +1,4 @@
+import Arrow from '../components/Arrow';
 import { useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -98,8 +99,8 @@ export default function ServicesPage() {
               Commercial furniture and architectural wall installation, office relocation, and logistics.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link to="#core-services" className="no-underline-hover inline-flex min-h-11 items-center gap-3 border-b border-white/60 text-sm font-semibold text-white hover:border-white">Explore services <span aria-hidden="true">↓</span></Link>
-              <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline">Request a quote <span aria-hidden="true">↗</span></Link>
+              <Link to="#core-services" className="no-underline-hover inline-flex min-h-11 items-center gap-3 border-b border-white/60 text-sm font-semibold text-white hover:border-white">Explore services <span aria-hidden="true"><Arrow direction="down" /></span></Link>
+              <Link to="/contact" className="no-underline-hover inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-white hover:underline">Request a quote <span aria-hidden="true"><Arrow direction="up-right" /></span></Link>
             </div>
           </div>
         </section>
@@ -142,7 +143,7 @@ export default function ServicesPage() {
                       to="/services/furniture-installation"
                       className="no-underline-hover after:hidden text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
-                      Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      Learn More <span className="group-hover:translate-x-1 transition-transform"><Arrow direction="right" /></span>
                     </Link>
                   </div>
                 </Reveal>
@@ -160,7 +161,7 @@ export default function ServicesPage() {
                       to="/services/architectural-glass"
                       className="no-underline-hover after:hidden text-brand-500 font-medium hover:text-brand-600 transition-colors flex items-center gap-2 group"
                     >
-                      Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
+                      Learn More <span className="group-hover:translate-x-1 transition-transform"><Arrow direction="right" /></span>
                     </Link>
                   </div>
                 </Reveal>
@@ -193,7 +194,7 @@ export default function ServicesPage() {
                     </p>
                     {service.to && (
                       <span className="text-brand-500 font-medium mt-4 flex items-center gap-2 group">
-                        Learn More <span className="group-hover:translate-x-1 transition-transform">→</span>
+                        Learn More <span className="group-hover:translate-x-1 transition-transform"><Arrow direction="right" /></span>
                       </span>
                     )}
                   </>
